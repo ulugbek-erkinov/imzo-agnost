@@ -1,7 +1,7 @@
 # 🚀 GitHub Pages Setup Instructions
 
 To enable the **FREE** documentation website at
-`https://erkinov97.github.io/imzo-agnost/`, follow these simple steps:
+`https://ulugbek-erkinov.github.io/imzo-agnost/`, follow these simple steps:
 
 ## ⚠️ IMPORTANT: Enable Pages First!
 
@@ -10,7 +10,7 @@ To enable the **FREE** documentation website at
 ### Step 1: Enable GitHub Pages
 
 1. **Go to repository Settings**:
-   https://github.com/Erkinov97/imzo-agnost/settings/pages
+   https://github.com/ulugbek-erkinov/imzo-agnost/settings/pages
 2. **Under "Source"**: Select **"GitHub Actions"** from the dropdown
 3. **Click "Save"**
 
@@ -18,14 +18,14 @@ To enable the **FREE** documentation website at
 
 After enabling Pages, trigger the first deployment:
 
-1. **Go to Actions tab**: https://github.com/Erkinov97/imzo-agnost/actions
+1. **Go to Actions tab**: https://github.com/ulugbek-erkinov/imzo-agnost/actions
 2. **Click "Deploy Documentation"** workflow (left sidebar)
 3. **Click "Run workflow"** → **"Run workflow"** button
 4. **Wait 2-3 minutes** for completion
 
 ### Step 3: Access Your Website
 
-- **Your site**: https://erkinov97.github.io/imzo-agnost/
+- **Your site**: https://ulugbek-erkinov.github.io/imzo-agnost/
 - **Auto-deploys**: Every push to main branch
 - **Build time**: ~2 minutes per deployment
 

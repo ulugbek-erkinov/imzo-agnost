@@ -5,8 +5,8 @@ managers.
 
 ## Package Manager Installation
 
-::: code-group
 
+::: code-group
 ```bash [pnpm (Recommended)]
 pnpm add imzo-agnost
 ```
@@ -29,8 +29,8 @@ bun add imzo-agnost
 
 For browser usage without a bundler:
 
-::: code-group
 
+::: code-group
 ```html [ES Modules]
 <script type="module">
   import EIMZOClient from 'https://cdn.skypack.dev/imzo-agnost';
@@ -52,9 +52,9 @@ For browser usage without a bundler:
 
 ### Node.js Requirements
 
-- **Node.js**: 20.0.0 or higher
-- **TypeScript**: 5.0.0 or higher (if using TypeScript)
-- **Package Manager**: pnpm 9.0.0+ (recommended)
+* **Node.js**: 20.0.0 or higher
+* **TypeScript**: 5.0.0 or higher (if using TypeScript)
+* **Package Manager**: pnpm 9.0.0+ (recommended)
 
 Check your Node.js version:
 
@@ -64,13 +64,14 @@ node --version  # Should be 20.0.0+
 
 ### Browser Requirements
 
-- **ES2022 support** (Chrome 94+, Firefox 93+, Safari 15+)
-- **WebSocket support** for E-IMZO communication
-- **Local E-IMZO installation** on the user's machine
+* **ES2022 support** (Chrome 94+, Firefox 93+, Safari 15+)
+* **WebSocket support** for E-IMZO communication
+* **Local E-IMZO installation** on the user's machine
 
 ### E-IMZO Requirements
 
 IMZO Agnost requires E-IMZO to be installed and running:
+
 
 1. **Download E-IMZO** from [official website](https://e-imzo.uz/)
 2. **Install** following the official instructions
@@ -82,7 +83,7 @@ For development with full TypeScript support:
 
 ```bash
 # Clone the repository
-git clone https://github.com/Erkinov97/imzo-agnost.git
+git clone https://github.com/ulugbek-erkinov/imzo-agnost.git
 cd imzo-agnost
 
 # Install dependencies
@@ -96,8 +97,8 @@ pnpm run dev
 
 Test your installation:
 
-::: code-group
 
+::: code-group
 ```typescript [TypeScript]
 import EIMZOClient from 'imzo-agnost';
 
@@ -148,6 +149,7 @@ Error: E-IMZO not available
 
 **Solution**:
 
+
 1. Install E-IMZO from the official website
 2. Ensure E-IMZO service is running
 3. Check firewall settings (port 64443)
@@ -159,6 +161,7 @@ Cannot find module 'imzo-agnost'
 ```
 
 **Solutions**:
+
 
 1. Verify installation: `npm list imzo-agnost`
 2. Clear cache: `npm cache clean --force`
@@ -184,15 +187,18 @@ Add to your `tsconfig.json`:
 
 ## Next Steps
 
-- Continue to [Quick Start Guide](/guide/quick-start)
-- Learn about [Configuration](/guide/configuration)
-- Check out [Examples](/examples/)
+* Continue to [Quick Start Guide](/guide/quick-start)
+* Learn about [Configuration](/guide/configuration)
+* Check out [Examples](/examples/)
 
 ## Support
 
 If you encounter issues:
 
+
 1. Check this troubleshooting section
-2. Search [existing issues](https://github.com/Erkinov97/imzo-agnost/issues)
-3. Create a [new issue](https://github.com/Erkinov97/imzo-agnost/issues/new)
+2. Search [existing issues](https://github.com/ulugbek-erkinov/imzo-agnost/issues)
+3. Create a [new issue](https://github.com/ulugbek-erkinov/imzo-agnost/issues/new)
    with details
+
+

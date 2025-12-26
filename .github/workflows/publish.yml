@@ -64,10 +64,10 @@ jobs:
             ```
 
             ## 📚 Documentation
-            - [Documentation Site](https://erkinov97.github.io/imzo-agnost/)
+            - [Documentation Site](https://ulugbek-erkinov.github.io/imzo-agnost/)
             - [npm Package](https://www.npmjs.com/package/imzo-agnost)
 
             ## ✨ What's Changed
-            See the [changelog](https://github.com/Erkinov97/imzo-agnost/compare/${{ github.event.before }}...${{ github.ref_name }}) for details.
+            See the [changelog](https://github.com/ulugbek-erkinov/imzo-agnost/compare/${{ github.event.before }}...${{ github.ref_name }}) for details.
           draft: false
           prerelease: false

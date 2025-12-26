@@ -496,7 +496,7 @@ document.getElementById('sign-btn').addEventListener('click', async () => {
 
 ### Complete Examples Repository
 
-- **[GitHub Repository](https://github.com/Erkinov97/imzo-agnost-examples)** -
+- **[GitHub Repository](https://github.com/ulugbek-erkinov/imzo-agnost-examples)** -
   Full example projects
 - **[CodeSandbox Demos](https://codesandbox.io/u/imzo-agnost)** - Interactive
   online examples

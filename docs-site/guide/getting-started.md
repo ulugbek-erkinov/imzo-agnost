@@ -77,6 +77,6 @@ Each operation (PFX, PKCS7, etc.) is implemented as a plugin:
 
 - Check our [API Reference](/api/) for detailed documentation
 - Browse [Examples](/examples/) for common use cases
-- Report issues on [GitHub](https://github.com/Erkinov97/imzo-agnost/issues)
+- Report issues on [GitHub](https://github.com/ulugbek-erkinov/imzo-agnost/issues)
 
 Let's get started with the [installation process](/guide/installation)!

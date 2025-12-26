@@ -5,18 +5,18 @@ supporting all E-IMZO operations.
 
 ## 🚀 Features
 
-- **Full TypeScript Support** - Complete type safety and intellisense
-- **Plugin Architecture** - Modular design for all E-IMZO operations
-- **Modern API** - Promise-based with async/await support
-- **Cross-Platform** - Works in browsers and Node.js
-- **Comprehensive** - Supports PFX, PKCS7, FTJC, X509, CryptoAuth, TSA, CRL
-- **Well Documented** - Full API documentation and examples
-- **Production Ready** - Extensively tested and battle-proven
+* **Full TypeScript Support** - Complete type safety and intellisense
+* **Plugin Architecture** - Modular design for all E-IMZO operations
+* **Modern API** - Promise-based with async/await support
+* **Cross-Platform** - Works in browsers and Node.js
+* **Comprehensive** - Supports PFX, PKCS7, FTJC, X509, CryptoAuth, TSA, CRL
+* **Well Documented** - Full API documentation and examples
+* **Production Ready** - Extensively tested and battle-proven
 
 ## 📦 Installation
 
-::: code-group
 
+::: code-group
 ```bash [pnpm]
 pnpm add imzo-agnost
 ```
@@ -61,54 +61,56 @@ EIMZOClient.installApiKeys(
 
 ### Certificate Management
 
-- **PFX certificates** - Load and manage PFX files
-- **FTJC tokens** - Work with hardware tokens
-- **Certificate listing** - Enumerate available certificates
-- **Key loading** - Load cryptographic keys securely
+* **PFX certificates** - Load and manage PFX files
+* **FTJC tokens** - Work with hardware tokens
+* **Certificate listing** - Enumerate available certificates
+* **Key loading** - Load cryptographic keys securely
 
 ### Digital Signatures
 
-- **PKCS#7 signatures** - Create detached/attached signatures
-- **Document signing** - Sign any type of document
-- **Signature verification** - Verify digital signatures
-- **Timestamp support** - TSA timestamping integration
+* **PKCS#7 signatures** - Create detached/attached signatures
+* **Document signing** - Sign any type of document
+* **Signature verification** - Verify digital signatures
+* **Timestamp support** - TSA timestamping integration
 
 ### Advanced Features
 
-- **X.509 operations** - Certificate management
-- **CRL checking** - Certificate revocation lists
-- **CryptoAuth** - Advanced authentication
-- **PKI operations** - Public key infrastructure
+* **X.509 operations** - Certificate management
+* **CRL checking** - Certificate revocation lists
+* **CryptoAuth** - Advanced authentication
+* **PKI operations** - Public key infrastructure
 
 ## 🌟 Why IMZO Agnost?
 
-- **Type Safe** - Full TypeScript support with strict typing
-- **Modern** - Uses latest JavaScript features and best practices
-- **Reliable** - Comprehensive error handling and validation
-- **Flexible** - Plugin architecture for extensibility
-- **Fast** - Optimized for performance
-- **Maintained** - Active development and support
+* **Type Safe** - Full TypeScript support with strict typing
+* **Modern** - Uses latest JavaScript features and best practices
+* **Reliable** - Comprehensive error handling and validation
+* **Flexible** - Plugin architecture for extensibility
+* **Fast** - Optimized for performance
+* **Maintained** - Active development and support
 
 ## 📚 Documentation
 
-- [Getting Started](/guide/getting-started) - Start here for basic setup
-- [Installation Guide](/guide/installation) - Detailed installation instructions
-- [API Reference](/api/) - Complete API documentation
-- [Examples](/examples/) - Practical usage examples
-- [Architecture](/guide/architecture) - Understanding the library design
+* [Getting Started](/guide/getting-started) - Start here for basic setup
+* [Installation Guide](/guide/installation) - Detailed installation instructions
+* [API Reference](/api/) - Complete API documentation
+* [Examples](/examples/) - Practical usage examples
+* [Architecture](/guide/architecture) - Understanding the library design
 
 ## 🤝 Contributing
 
 We welcome contributions! Please see our
-[Contributing Guide](https://github.com/Erkinov97/imzo-agnost/blob/main/CONTRIBUTING.md)
+[Contributing Guide](https://github.com/ulugbek-erkinov/imzo-agnost/blob/main/CONTRIBUTING.md)
 for details.
 
 ## 📄 License
 
-[ISC License](https://github.com/Erkinov97/imzo-agnost/blob/main/LICENSE)
+[ISC License](https://github.com/ulugbek-erkinov/imzo-agnost/blob/main/LICENSE)
 
 ## 🔗 Links
 
-- [GitHub Repository](https://github.com/Erkinov97/imzo-agnost)
-- [npm Package](https://www.npmjs.com/package/imzo-agnost)
-- [Issue Tracker](https://github.com/Erkinov97/imzo-agnost/issues)
+* [GitHub Repository](https://github.com/ulugbek-erkinov/imzo-agnost)
+* [npm Package](https://www.npmjs.com/package/imzo-agnost)
+* [Issue Tracker](https://github.com/ulugbek-erkinov/imzo-agnost/issues)
+
+

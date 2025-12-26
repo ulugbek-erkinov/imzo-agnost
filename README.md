@@ -353,7 +353,7 @@ MIT License - see LICENSE file for details
 For issues and questions:
 
 - Check the [documentation](./docs)
-- Open an [issue](https://github.com/Erkinov97/imzo-agnost/issues)
+- Open an [issue](https://github.com/ulugbek-erkinov/imzo-agnost/issues)
 - Contact support
 
 ---

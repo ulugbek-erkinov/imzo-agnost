@@ -38,7 +38,7 @@ pnpm run publish:npm
 
 ### Step 1: Enable Pages in Repository Settings
 
-1. Go to your GitHub repository: https://github.com/Erkinov97/imzo-agnost
+1. Go to your GitHub repository: https://github.com/ulugbek-erkinov/imzo-agnost
 2. Click **Settings** tab
 3. Scroll down to **Pages** section (left sidebar)
 4. Under **Source**, select "GitHub Actions"
@@ -57,7 +57,7 @@ git push origin main
 
 - Go to **Actions** tab in your repository
 - Wait for "Deploy Documentation" workflow to complete
-- Visit: https://erkinov97.github.io/imzo-agnost/
+- Visit: https://ulugbek-erkinov.github.io/imzo-agnost/
 
 ## 🏷️ Part 3: Automated Publishing (Optional)
 
@@ -90,7 +90,7 @@ git push origin main --tags
 
 ### After GitHub Pages:
 
-- [ ] Documentation site loads at https://erkinov97.github.io/imzo-agnost/
+- [ ] Documentation site loads at https://ulugbek-erkinov.github.io/imzo-agnost/
 - [ ] Navigation works
 - [ ] Search functionality works
 - [ ] Mobile responsive
@@ -116,7 +116,7 @@ import { EImzoClient } from 'imzo-agnost';
 ### Professional Package:
 
 - **npm registry**: https://www.npmjs.com/package/imzo-agnost
-- **Documentation**: https://erkinov97.github.io/imzo-agnost/
+- **Documentation**: https://ulugbek-erkinov.github.io/imzo-agnost/
 - **TypeScript support**: Full type definitions
 - **Modern builds**: ESM, CJS, UMD formats
 - **Professional CI/CD**: Automated testing and publishing

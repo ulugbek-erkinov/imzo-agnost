@@ -284,8 +284,8 @@ npm install
 If you encounter issues:
 
 1. Check the [troubleshooting guide](./advanced/troubleshooting.md)
-2. Search [existing issues](https://github.com/Erkinov97/imzo-agnost/issues)
-3. Create a [new issue](https://github.com/Erkinov97/imzo-agnost/issues/new)
+2. Search [existing issues](https://github.com/ulugbek-erkinov/imzo-agnost/issues)
+3. Create a [new issue](https://github.com/ulugbek-erkinov/imzo-agnost/issues/new)
    with:
    - Your operating system
    - Node.js/browser version

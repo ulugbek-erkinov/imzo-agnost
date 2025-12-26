@@ -173,7 +173,7 @@ pnpm run build    # Ensure build succeeds
 
 - **npm help**: `npm help publish`
 - **npm registry**: https://www.npmjs.com/package/imzo-agnost
-- **GitHub issues**: https://github.com/Erkinov97/imzo-agnost/issues
+- **GitHub issues**: https://github.com/ulugbek-erkinov/imzo-agnost/issues
 
 ---
 

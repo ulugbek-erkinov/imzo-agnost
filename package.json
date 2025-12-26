@@ -1,6 +1,6 @@
 {
   "name": "imzo-agnost",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "type": "module",
   "description": "Modern TypeScript library for E-IMZO API with comprehensive plugin architecture supporting all E-IMZO operations including PFX/PKCS7/FTJC/CryptoAuth/X509/TSA/CRL/PKI and more",
   "main": "dist/index.cjs",
@@ -52,12 +52,12 @@
   "license": "ISC",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Erkinov97/imzo-agnost.git"
+    "url": "git+https://github.com/ulugbek-erkinov/imzo-agnost.git"
   },
   "bugs": {
-    "url": "https://github.com/Erkinov97/imzo-agnost/issues"
+    "url": "https://github.com/ulugbek-erkinov/imzo-agnost/issues"
   },
-  "homepage": "https://erkinov97.github.io/imzo-agnost/",
+  "homepage": "https://ulugbek-erkinov.github.io/imzo-agnost/",
   "files": [
     "dist",
     "README.md",

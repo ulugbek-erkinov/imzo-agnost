@@ -53,7 +53,7 @@ Node.js 22.x: ✅ Latest stable features
 ## 🚦 Pipeline Status
 
 You can check the status of your CI/CD pipeline at:
-**https://github.com/Erkinov97/imzo-agnost/actions**
+**https://github.com/ulugbek-erkinov/imzo-agnost/actions**
 
 ### Status Indicators:
 
