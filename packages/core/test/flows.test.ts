@@ -103,3 +103,16 @@ describe('createLogin', () => {
     });
   });
 });
+
+describe('nextPrompt', () => {
+  it('keeps the QR while waiting and clears it when done', async () => {
+    const { nextPrompt } = await import('../src/index.ts');
+    const qr = { type: 'qr', code: 'c', hash: 'h', svg: '<svg/>' } as const;
+    let prompt = nextPrompt(undefined, { type: 'created', siteId: 's', documentId: 'd' });
+    expect(prompt).toBeUndefined();
+    prompt = nextPrompt(prompt, qr);
+    prompt = nextPrompt(prompt, { type: 'waiting', attempt: 1, remainingMs: 119_000 });
+    expect(prompt).toEqual({ ...qr, remainingMs: 119_000 });
+    expect(nextPrompt(prompt, { type: 'done', siteId: 's', documentId: 'd' })).toBeUndefined();
+  });
+});

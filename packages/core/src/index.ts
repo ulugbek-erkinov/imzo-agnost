@@ -32,6 +32,13 @@ export {
   type LoginTarget,
 } from './login.ts';
 export {
+  createMobileProgress,
+  type MobileProgress,
+  type MobileProgressState,
+  type MobilePrompt,
+  nextPrompt,
+} from './prompt.ts';
+export {
   type Channel,
   createImzo,
   type DesktopStatus,

@@ -5,6 +5,7 @@ import {
   createAction,
   createImzo,
   createLogin,
+  createMobileProgress,
   type ImzoOptions,
   type ImzoSnapshot,
   type ImzoStore,
@@ -15,6 +16,7 @@ import {
   type MobileDone,
   type MobileEvent,
   type MobileIntent,
+  type MobilePrompt,
   type MobileSessionOptions,
   type SignOptions,
   type SignResult,
@@ -122,45 +124,60 @@ export function useSign(): UseAction<
   );
 }
 
-/** Mobile ID-card flow; `event` holds the latest QR / deeplink / waiting event to render. */
+/** Progress of a mobile session as refs. */
+function useProgress() {
+  const progress = createMobileProgress();
+  const state = follow(progress);
+  return {
+    progress,
+    event: computed(() => state.value.event),
+    prompt: computed(() => state.value.prompt),
+  };
+}
+
+export interface UseMobile {
+  /** QR code or deeplink to show, kept while waiting. */
+  prompt: ComputedRef<MobilePrompt | undefined>;
+  /** Latest raw event. */
+  event: ComputedRef<MobileEvent | undefined>;
+}
+
+/** Mobile ID-card flow. Render `prompt` (QR code or deeplink). */
 export function useMobileSign(): UseAction<
   [intent: MobileIntent, options?: MobileOptions],
   MobileDone
-> & {
-  event: Readonly<ShallowRef<MobileEvent | undefined>>;
-} {
+> &
+  UseMobile {
   const store = useImzoStore();
-  const event = shallowRef<MobileEvent>();
+  const { progress, event, prompt } = useProgress();
   const action = useAction((intent: MobileIntent, options?: MobileOptions) =>
-    store.mobileSign(intent, (e) => (event.value = e), options),
+    store.mobileSign(intent, progress.onEvent, options).finally(progress.clear),
   );
-  return { ...action, event: shallowReadonly(event) };
+  return { ...action, event, prompt };
 }
 
 /**
  * The whole login: challenge, sign (desktop key or the E-IMZO mobile app), send to your backend.
- * `result` is your backend's JSON; `event` is the latest mobile QR / deeplink / waiting event.
+ * `result` is your backend's JSON; `prompt` is the QR code or deeplink to show for the app.
  *
  * @example
  * const login = useLogin<{ user: Person }>();
  * // <button @click="login.run(key)">Kirish</button>
- * // <div v-if="login.event.value?.type === 'qr'" v-html="login.event.value.svg" />
+ * // <div v-if="login.prompt.value?.type === 'qr'" v-html="login.prompt.value.svg" />
  */
 export function useLogin<U = unknown>(
   endpoints?: LoginEndpoints,
-): UseAction<[target: LoginTarget, options?: LoginOptions], U> & {
-  event: Readonly<ShallowRef<MobileEvent | undefined>>;
-} {
+): UseAction<[target: LoginTarget, options?: LoginOptions], U> & UseMobile {
   const login = createLogin<U>(useImzoStore(), endpoints);
-  const event = shallowRef<MobileEvent>();
+  const { progress, event, prompt } = useProgress();
   const action = useAction((target: LoginTarget, options?: LoginOptions) =>
     login(target, {
       ...options,
       onEvent: (e) => {
-        event.value = e;
+        progress.onEvent(e);
         options?.onEvent?.(e);
       },
-    }),
+    }).finally(progress.clear),
   );
-  return { ...action, event: shallowReadonly(event) };
+  return { ...action, event, prompt };
 }

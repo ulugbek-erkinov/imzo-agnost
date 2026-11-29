@@ -5,6 +5,7 @@ import {
   createAction,
   createImzo,
   createLogin,
+  createMobileProgress,
   type ImzoOptions,
   type ImzoSnapshot,
   type ImzoStore,
@@ -13,8 +14,9 @@ import {
   type LoginOptions,
   type LoginTarget,
   type MobileDone,
-  type MobileEvent,
   type MobileIntent,
+  type MobileProgress,
+  type MobileProgressState,
   type MobileSessionOptions,
   type SignOptions,
   type SignResult,
@@ -105,40 +107,55 @@ export function useSign(): ActionState<SignResult> & {
   );
 }
 
-/** Mobile ID-card flow; `event` holds the latest QR / deeplink / waiting event to render. */
-export function useMobileSign(): ActionState<MobileDone> & {
-  event: MobileEvent | undefined;
-  run: (intent: MobileIntent, options?: MobileOptions) => Promise<MobileDone>;
-  reset: () => void;
-} {
-  const store = useImzoStore();
-  const [event, setEvent] = useState<MobileEvent>();
-  const action = useAction(
-    (intent: MobileIntent, options?: MobileOptions) => store.mobileSign(intent, setEvent, options),
-    [store],
+/** Progress of a mobile session as React state. */
+function useProgress(): [MobileProgress, MobileProgressState] {
+  const [progress] = useState(createMobileProgress);
+  const state = useSyncExternalStore(
+    progress.subscribe,
+    progress.getSnapshot,
+    progress.getSnapshot,
   );
-  return { ...action, event };
+  return [progress, state];
+}
+
+/**
+ * Mobile ID-card flow. Render `prompt` (QR code or deeplink, kept while waiting);
+ * `event` is the latest raw event.
+ */
+export function useMobileSign(): ActionState<MobileDone> &
+  MobileProgressState & {
+    run: (intent: MobileIntent, options?: MobileOptions) => Promise<MobileDone>;
+    reset: () => void;
+  } {
+  const store = useImzoStore();
+  const [progress, state] = useProgress();
+  const action = useAction(
+    (intent: MobileIntent, options?: MobileOptions) =>
+      store.mobileSign(intent, progress.onEvent, options).finally(progress.clear),
+    [store, progress],
+  );
+  return { ...action, ...state };
 }
 
 /**
  * The whole login: challenge, sign (desktop key or the E-IMZO mobile app), send to your backend.
- * `result` is your backend's JSON. `event` is the latest mobile QR / deeplink / waiting event.
+ * `result` is your backend's JSON; `prompt` is the QR code or deeplink to show for the app.
  *
  * @example
  * const login = useLogin<{ user: Person }>();
  * <button onClick={() => login.run(key)}>Kirish</button>
  * <button onClick={() => login.run('mobile')}>ID-karta</button>
- * {login.event?.type === 'qr' && <div dangerouslySetInnerHTML={{ __html: login.event.svg }} />}
+ * {login.prompt?.type === 'qr' && <div dangerouslySetInnerHTML={{ __html: login.prompt.svg }} />}
  */
 export function useLogin<U = unknown>(
   endpoints?: LoginEndpoints,
-): ActionState<U> & {
-  event: MobileEvent | undefined;
-  run: (target: LoginTarget, options?: LoginOptions) => Promise<U>;
-  reset: () => void;
-} {
+): ActionState<U> &
+  MobileProgressState & {
+    run: (target: LoginTarget, options?: LoginOptions) => Promise<U>;
+    reset: () => void;
+  } {
   const store = useImzoStore();
-  const [event, setEvent] = useState<MobileEvent>();
+  const [progress, state] = useProgress();
   // Endpoints are configuration: read once per store, like the provider options.
   const [login] = useState(() => createLogin<U>(store, endpoints));
   const action = useAction(
@@ -146,11 +163,11 @@ export function useLogin<U = unknown>(
       login(target, {
         ...options,
         onEvent: (e) => {
-          setEvent(e);
+          progress.onEvent(e);
           options?.onEvent?.(e);
         },
-      }),
-    [login],
+      }).finally(progress.clear),
+    [login, progress],
   );
-  return { ...action, event };
+  return { ...action, ...state };
 }

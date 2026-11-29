@@ -15,6 +15,7 @@ import {
   createAction,
   createImzo,
   createLogin,
+  createMobileProgress,
   type ImzoOptions,
   type ImzoSnapshot,
   type ImzoStore,
@@ -25,6 +26,7 @@ import {
   type MobileDone,
   type MobileEvent,
   type MobileIntent,
+  type MobilePrompt,
   type MobileSessionOptions,
   type SignOptions,
   type SignResult,
@@ -115,38 +117,55 @@ export function injectSign(): InjectedAction<
   );
 }
 
-/** Mobile ID-card flow; `event` holds the latest QR / deeplink / waiting event to render. */
+/** Progress of a mobile session as signals. */
+function injectProgress() {
+  const progress = createMobileProgress();
+  const state = follow(progress);
+  return {
+    progress,
+    event: computed(() => state().event),
+    prompt: computed(() => state().prompt),
+  };
+}
+
+export interface InjectedMobile {
+  /** QR code or deeplink to show, kept while waiting. */
+  prompt: Signal<MobilePrompt | undefined>;
+  /** Latest raw event. */
+  event: Signal<MobileEvent | undefined>;
+}
+
+/** Mobile ID-card flow. Render `prompt()` (QR code or deeplink). */
 export function injectMobileSign(): InjectedAction<
   [intent: MobileIntent, options?: MobileOptions],
   MobileDone
-> & { event: Signal<MobileEvent | undefined> } {
+> &
+  InjectedMobile {
   const store = inject(IMZO);
-  const event = signal<MobileEvent | undefined>(undefined);
+  const { progress, event, prompt } = injectProgress();
   const action = injectAction((intent: MobileIntent, options?: MobileOptions) =>
-    store.mobileSign(intent, (e) => event.set(e), options),
+    store.mobileSign(intent, progress.onEvent, options).finally(progress.clear),
   );
-  return { ...action, event: event.asReadonly() };
+  return { ...action, event, prompt };
 }
 
 /**
  * The whole login: challenge, sign (desktop key or the E-IMZO mobile app), send to your backend.
- * `result` is your backend's JSON; `event` is the latest mobile QR / deeplink / waiting event.
+ * `result()` is your backend's JSON; `prompt()` is the QR code or deeplink to show for the app.
  */
 export function injectLogin<U = unknown>(
   endpoints?: LoginEndpoints,
-): InjectedAction<[target: LoginTarget, options?: LoginOptions], U> & {
-  event: Signal<MobileEvent | undefined>;
-} {
+): InjectedAction<[target: LoginTarget, options?: LoginOptions], U> & InjectedMobile {
   const login = createLogin<U>(inject(IMZO), endpoints);
-  const event = signal<MobileEvent | undefined>(undefined);
+  const { progress, event, prompt } = injectProgress();
   const action = injectAction((target: LoginTarget, options?: LoginOptions) =>
     login(target, {
       ...options,
       onEvent: (e) => {
-        event.set(e);
+        progress.onEvent(e);
         options?.onEvent?.(e);
       },
-    }),
+    }).finally(progress.clear),
   );
-  return { ...action, event: event.asReadonly() };
+  return { ...action, event, prompt };
 }

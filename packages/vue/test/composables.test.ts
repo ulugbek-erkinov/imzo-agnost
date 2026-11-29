@@ -36,3 +36,39 @@ describe('@imzokit/vue composables', () => {
     scope.stop();
   });
 });
+
+describe('useLogin mobile prompt', () => {
+  it('keeps the QR visible while waiting and hides it when done', async () => {
+    const { mockEimzoServer } = await import('@imzokit/testing');
+    const { watch } = await import('vue');
+    const server = mockEimzoServer();
+    const app = createApp({ render: () => null });
+    app.use(
+      createImzoPlugin({
+        desktop: false,
+        mobile: { base: '/frontend/mobile', fetch: server.fetch },
+      }),
+    );
+    const fetch = (async (input: RequestInfo | URL, init?: RequestInit) =>
+      String(input).startsWith('/frontend')
+        ? server.fetch(String(input), init)
+        : Response.json({ ok: true })) as typeof globalThis.fetch;
+    const prompts: (string | undefined)[] = [];
+    const scope = effectScope();
+    const login = app.runWithContext(() =>
+      scope.run(() => {
+        const l = useLogin({ fetch });
+        watch(
+          () => l.prompt.value?.type,
+          (t) => prompts.push(t),
+          { flush: 'sync' },
+        );
+        return l;
+      }),
+    )!;
+    await login.run('mobile', { mobile: { presentation: 'qr', poll: { minMs: 1 } } });
+    // qr stays through the waiting events, then disappears once done.
+    expect(prompts).toEqual(['qr', undefined]);
+    scope.stop();
+  });
+});

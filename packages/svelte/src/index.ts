@@ -6,6 +6,7 @@ import {
   createAction,
   createImzo,
   createLogin,
+  createMobileProgress,
   type ImzoOptions,
   type ImzoSnapshot,
   ImzoStore,
@@ -16,6 +17,9 @@ import {
   type MobileDone,
   type MobileEvent,
   type MobileIntent,
+  type MobileProgress,
+  type MobileProgressState,
+  type MobilePrompt,
   type MobileSessionOptions,
   type SignOptions,
   type SignResult,
@@ -88,26 +92,6 @@ const actionStore = <A extends unknown[], T>(action: Action<A, T>): ActionStore<
   reset: action.reset,
 });
 
-/** A Svelte store holding the latest value given to `set`, for mobile events. */
-function eventStore(): Readable<MobileEvent | undefined> & { set(e: MobileEvent): void } {
-  let value: MobileEvent | undefined;
-  const listeners = new Set<() => void>();
-  const source = {
-    getSnapshot: () => value,
-    subscribe: (l: () => void) => {
-      listeners.add(l);
-      return () => listeners.delete(l);
-    },
-  };
-  return {
-    ...readable(source),
-    set(e) {
-      value = e;
-      for (const l of listeners) l();
-    },
-  };
-}
-
 /** Sign with a desktop key: `sign.run(key, data)`, render `$sign.pending`. */
 export function signStore(
   store: ImzoStore,
@@ -119,40 +103,49 @@ export function signStore(
   );
 }
 
-/** Mobile ID-card flow; `$event` holds the latest QR / deeplink / waiting event. */
-export function mobileSignStore(store: ImzoStore): ActionStore<
-  [intent: MobileIntent, options?: MobileOptions],
-  MobileDone
-> & {
+/** Mobile progress stores: `$prompt` (QR code or deeplink, kept while waiting), `$event`. */
+export interface MobileStores {
+  prompt: Readable<MobilePrompt | undefined>;
   event: Readable<MobileEvent | undefined>;
-} {
-  const event = eventStore();
+}
+
+function progressStores(progress: MobileProgress): MobileStores {
+  const state = readable(progress);
+  const pick = <K extends keyof MobileProgressState>(key: K): Readable<MobileProgressState[K]> => ({
+    subscribe: (run) => state.subscribe((s) => run(s[key])),
+  });
+  return { prompt: pick('prompt'), event: pick('event') };
+}
+
+/** Mobile ID-card flow: `mobile.run({ auth: true })`, render `$prompt`. */
+export function mobileSignStore(
+  store: ImzoStore,
+): ActionStore<[intent: MobileIntent, options?: MobileOptions], MobileDone> & MobileStores {
+  const progress = createMobileProgress();
   const action = createAction((intent: MobileIntent, options?: MobileOptions) =>
-    store.mobileSign(intent, event.set, options),
+    store.mobileSign(intent, progress.onEvent, options).finally(progress.clear),
   );
-  return { ...actionStore(action), event };
+  return { ...actionStore(action), ...progressStores(progress) };
 }
 
 /**
  * The whole login: challenge, sign (desktop key or the E-IMZO mobile app), send to your backend.
- * `$login.result` is your backend's JSON; `$event` is the latest mobile QR / deeplink event.
+ * `$login.result` is your backend's JSON; `$prompt` is the QR code or deeplink to show.
  */
 export function loginStore<U = unknown>(
   store: ImzoStore,
   endpoints?: LoginEndpoints,
-): ActionStore<[target: LoginTarget, options?: LoginOptions], U> & {
-  event: Readable<MobileEvent | undefined>;
-} {
+): ActionStore<[target: LoginTarget, options?: LoginOptions], U> & MobileStores {
   const login = createLogin<U>(store, endpoints);
-  const event = eventStore();
+  const progress = createMobileProgress();
   const action = createAction((target: LoginTarget, options?: LoginOptions) =>
     login(target, {
       ...options,
       onEvent: (e) => {
-        event.set(e);
+        progress.onEvent(e);
         options?.onEvent?.(e);
       },
-    }),
+    }).finally(progress.clear),
   );
-  return { ...actionStore(action), event };
+  return { ...actionStore(action), ...progressStores(progress) };
 }
