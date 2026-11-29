@@ -3,6 +3,8 @@ packages:
   - apps/*
   - examples/e2e
   - examples/*/*
+  # Expo pulls in the whole React Native toolchain; it installs on its own (see its README).
+  - "!examples/mobile/*"
 
 # One version of each tool for the whole repo. Packages reference them as "catalog:".
 catalog:
