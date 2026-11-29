@@ -48,14 +48,14 @@
   "dependencies": {
     "@imzokit/desktop": "workspace:^",
     "@imzokit/server": "workspace:^",
+    "@imzokit/testing": "workspace:^",
     "@imzokit/transport": "workspace:^"
   },
   "devDependencies": {
     "tsdown": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:",
-    "@types/node": "catalog:",
-    "@imzokit/testing": "workspace:^"
+    "@types/node": "catalog:"
   },
   "bin": {
     "imzokit": "./dist/cli.js"

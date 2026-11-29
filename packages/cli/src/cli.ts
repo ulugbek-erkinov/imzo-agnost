@@ -5,6 +5,7 @@ import { probeDesktop } from '@imzokit/desktop';
 import { createImzoServer } from '@imzokit/server';
 import { webSocketTransport } from '@imzokit/transport';
 import { migrate } from './migrate.ts';
+import { startMockServer } from './mock-server.ts';
 
 const HELP = `imzokit <command>
 
@@ -12,6 +13,7 @@ const HELP = `imzokit <command>
   apidoc [--out dir]     Save E-IMZO's apidoc as spec/apidoc/v<version>.json
   server <url> --host d  Check e-imzo-server (/ping, /info, VPN key expiry)
   migrate [dir] [--write]  Move imports from imzo-agnost to @imzokit/compat and list 1.x calls
+  mock-server [--port n]   Fake e-imzo-server on 127.0.0.1:8080 for local development and tests
 
 Options: --url ws://127.0.0.1:64646/service/cryptapi (E-IMZO socket), --help`;
 
@@ -89,6 +91,7 @@ async function main(argv: string[]): Promise<number> {
       url: { type: 'string' },
       out: { type: 'string', default: join('spec', 'apidoc') },
       host: { type: 'string' },
+      port: { type: 'string', default: '8080' },
       write: { type: 'boolean', default: false },
       help: { type: 'boolean', short: 'h', default: false },
     },
@@ -107,6 +110,11 @@ async function main(argv: string[]): Promise<number> {
       for (const f of findings) out(`  ${f.file}:${f.line}  ${f.text}\n      -> ${f.hint}`);
       if (!values.write && changed.length > 0) out('Run again with --write to apply.');
       return 0;
+    }
+    case 'mock-server': {
+      const mock = await startMockServer(Number(values.port), { log: (line) => out(`  ${line}`) });
+      ok(`mock e-imzo-server on ${mock.url} (Ctrl+C to stop). Every signature is accepted.`);
+      return new Promise<number>(() => {});
     }
     default:
       out(HELP);

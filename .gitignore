@@ -2,7 +2,6 @@ node_modules/
 dist/
 coverage/
 .turbo/
-.astro/
 *.tsbuildinfo
 *.log
 *.tgz
@@ -10,4 +9,10 @@ coverage/
 .env
 .env.*
 !.env.example
-apps/docs/.astro/
+.angular/
+.next/
+next-env.d.ts
+__pycache__/
+*.pyc
+target/
+examples/e2e/screenshots/*.png

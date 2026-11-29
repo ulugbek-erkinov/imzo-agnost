@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ImzoKit · Vanilla TS</title>
+  </head>
+  <body>
+    <h1>ImzoKit · Vanilla TS</h1>
+    <p class="status" id="status">E-IMZO qidirilmoqda…</p>
+
+    <section>
+      <h2>1. Kirish</h2>
+      <select id="keys" aria-label="Kalit"></select>
+      <p class="row">
+        <button id="login-key">Kalit bilan kirish</button>
+        <button id="login-mobile" class="secondary">E-IMZO ilovasi (ID-karta)</button>
+      </p>
+      <div id="mobile" class="qr"></div>
+      <div id="user"></div>
+    </section>
+
+    <section>
+      <h2>2. Hujjat imzolash</h2>
+      <textarea id="document">Shartnoma №1. Tomonlar quyidagilarga kelishdilar…</textarea>
+      <button id="sign">Imzolash va tekshirish</button>
+      <div id="signed"></div>
+    </section>
+
+    <p class="error" id="error" role="alert"></p>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

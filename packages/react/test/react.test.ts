@@ -2,7 +2,7 @@ import { fixtures, mockEimzo, readMockPkcs7 } from '@imzokit/testing';
 import { act, cleanup, renderHook, waitFor } from '@testing-library/react';
 import { createElement, type ReactNode } from 'react';
 import { afterEach, describe, expect, it } from 'vitest';
-import { createImzo, ImzoProvider, useImzo, useKeys, useSign } from '../src/index.ts';
+import { createImzo, ImzoProvider, useImzo, useKeys, useLogin, useSign } from '../src/index.ts';
 
 afterEach(cleanup);
 
@@ -36,5 +36,29 @@ describe('@imzokit/react', () => {
 
   it('throws a helpful error outside the provider', () => {
     expect(() => renderHook(() => useImzo())).toThrow(/ImzoProvider/);
+  });
+});
+
+describe('useLogin', () => {
+  it('signs the challenge and returns the backend reply', async () => {
+    const { wrapper } = setup();
+    const fetch = (async (input: RequestInfo | URL, init?: RequestInit) =>
+      String(input) === '/frontend/challenge'
+        ? Response.json({ status: 1, challenge: 'abc' })
+        : Response.json({
+            user: { signed: new TextDecoder().decode(readMockPkcs7(String(init?.body)).data) },
+          })) as typeof globalThis.fetch;
+    const { result } = renderHook(() => ({ keys: useKeys(), login: useLogin({ fetch }) }), {
+      wrapper,
+    });
+    await waitFor(() => expect(result.current.keys.keys).toHaveLength(1));
+    const key = result.current.keys.keys[0];
+    if (!key) throw new Error('no key');
+    await act(() => result.current.login.run(key));
+    expect(result.current.login).toMatchObject({
+      pending: false,
+      error: undefined,
+      result: { user: { signed: 'abc' } },
+    });
   });
 });

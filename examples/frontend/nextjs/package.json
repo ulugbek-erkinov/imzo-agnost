@@ -1,0 +1,26 @@
+{
+  "name": "@examples/frontend-nextjs",
+  "private": true,
+  "type": "module",
+  "description": "Full-stack E-IMZO with Next.js App Router: route handlers from @imzokit/server, hooks from @imzokit/react.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start"
+  },
+  "dependencies": {
+    "@examples/shared": "workspace:*",
+    "@imzokit/react": "workspace:^",
+    "@imzokit/server": "workspace:^",
+    "next": "^16.0.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "typescript": "catalog:ts6"
+  }
+}

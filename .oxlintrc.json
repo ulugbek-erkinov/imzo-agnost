@@ -1,17 +1,48 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
   "plugins": ["typescript", "unicorn", "import", "promise", "vitest"],
-  "categories": { "correctness": "error", "suspicious": "warn" },
-  "rules": {
-    "no-console": ["error", { "allow": ["warn", "error"] }],
-    "typescript/no-explicit-any": "error",
-    "unicorn/prefer-node-protocol": "error"
+  "categories": {
+    "correctness": "error",
+    "suspicious": "warn"
   },
-  "ignorePatterns": ["**/dist/**", "**/.astro/**", "**/generated/**", "spec/**"],
+  "rules": {
+    "no-console": [
+      "error",
+      {
+        "allow": ["warn", "error"]
+      }
+    ],
+    "typescript/no-explicit-any": "error",
+    "unicorn/prefer-node-protocol": "error",
+    "typescript/no-extraneous-class": [
+      "warn",
+      {
+        "allowWithDecorator": true
+      }
+    ],
+    "import/no-unassigned-import": [
+      "warn",
+      {
+        "allow": ["**/*.css", "virtual:*", "reflect-metadata", "server-only"]
+      }
+    ]
+  },
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/.vitepress/cache/**",
+    "**/.vitepress/dist/**",
+    "**/.next/**",
+    "**/.angular/**",
+    "**/generated/**",
+    "spec/**",
+    "apps/docs/snippets/**"
+  ],
   "overrides": [
     {
       "files": ["packages/cli/**", "**/*.test.ts", "**/scripts/**", "apps/**", "examples/**"],
-      "rules": { "no-console": "off" }
+      "rules": {
+        "no-console": "off"
+      }
     }
   ]
 }

@@ -1,0 +1,23 @@
+{
+  "name": "@examples/frontend-svelte",
+  "private": true,
+  "type": "module",
+  "description": "E-IMZO login and signing with Svelte 5 and stores from @imzokit/svelte.",
+  "scripts": {
+    "dev": "vite",
+    "build": "svelte-check --tsconfig ./tsconfig.json --fail-on-warnings && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@examples/shared": "workspace:*",
+    "@imzokit/svelte": "workspace:^",
+    "svelte": "^5.58.0"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.0.0",
+    "@types/node": "catalog:",
+    "svelte-check": "^4.3.0",
+    "typescript": "catalog:ts6",
+    "vite": "^8.0.0"
+  }
+}

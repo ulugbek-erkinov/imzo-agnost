@@ -38,18 +38,30 @@ const json = (body: unknown): Response =>
   });
 
 /** Signers for a mock PKCS#7 (see `mockPkcs7`); one signer per call. */
-const signersOf = (pkcs7: string): Pkcs7Info['signers'] => {
+const signersOf = (pkcs7: string, subject: SubjectCertificateInfo): Pkcs7Info['signers'] => {
   readMockPkcs7(pkcs7);
   return [
     {
       signerId: {
         issuer: 'CN=TestCA,O=test.e-imzo.uz',
-        subjectSerialNumber: MOCK_SUBJECT.serialNumber,
+        subjectSerialNumber: subject.serialNumber,
       },
       signingTime: '2026-11-29 12:00:00',
       signature: '00',
       digest: '00',
-      certificate: [],
+      certificate: [
+        {
+          subjectInfo: subject.subjectName,
+          issuerInfo: { CN: 'TestCA', O: 'test.e-imzo.uz' },
+          serialNumber: subject.serialNumber,
+          subjectName: Object.entries(subject.subjectName)
+            .map(([k, v]) => `${k}=${v}`)
+            .join(','),
+          issuerName: 'CN=TestCA,O=test.e-imzo.uz',
+          validFrom: subject.validFrom,
+          validTo: subject.validTo,
+        },
+      ],
       verified: true,
       certificateVerified: true,
       certificateValidAtSigningTime: true,
@@ -78,13 +90,19 @@ export function mockEimzoServer(options: MockServerOptions = {}): MockServer {
     [
       /\/backend\/pkcs7\/verify\/attached$/,
       (body) => ({
-        pkcs7Info: { signers: signersOf(body), documentBase64: toBase64(readMockPkcs7(body).data) },
+        pkcs7Info: {
+          signers: signersOf(body, subject),
+          documentBase64: toBase64(readMockPkcs7(body).data),
+        },
         message: '',
       }),
     ],
     [
       /\/backend\/pkcs7\/verify\/detached$/,
-      (body) => ({ pkcs7Info: { signers: signersOf(body.split('|')[1] ?? '') }, message: '' }),
+      (body) => ({
+        pkcs7Info: { signers: signersOf(body.split('|')[1] ?? '', subject) },
+        message: '',
+      }),
     ],
     [
       /\/frontend\/pkcs7\/make-attached$/,

@@ -7,7 +7,7 @@
     "eimzo",
     "imzo",
     "elektron-imzo",
-    "эцп",
+    "\u044d\u0446\u043f",
     "eri",
     "digital-signature",
     "uzbekistan",
@@ -41,6 +41,7 @@
       "types": "./dist/define.d.ts",
       "default": "./dist/define.js"
     },
+    "./iife": "./dist/imzokit.iife.js",
     "./package.json": "./package.json"
   },
   "files": [
@@ -58,7 +59,7 @@
     "build": "tsdown",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
-    "check:package": "publint && attw --pack --profile esm-only"
+    "check:package": "publint && attw --pack --profile esm-only --exclude-entrypoints ./iife"
   },
   "dependencies": {
     "@imzokit/core": "workspace:^",

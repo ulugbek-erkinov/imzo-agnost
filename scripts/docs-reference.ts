@@ -63,17 +63,7 @@ for (const [locale, t] of Object.entries(texts)) {
       md += `| \`${p.name}.${f.name}\` | ${args} | ${tableCell(f.description)} |\n`;
     }
   }
-  const file = join(
-    root,
-    'apps',
-    'docs',
-    'src',
-    'content',
-    'docs',
-    locale,
-    'reference',
-    'plugins.md',
-  );
+  const file = join(root, 'apps', 'docs', 'pages', locale, 'reference', 'plugins.md');
   mkdirSync(dirname(file), { recursive: true });
   writeFileSync(file, md);
 }
@@ -94,5 +84,5 @@ for (const [endpoint, table] of tables) {
     status += `| \`${code}\` | \`${info.kind}\` | \`${info.code}\` | ${info.message} |\n`;
   }
 }
-writeFileSync(join(root, 'apps', 'docs', 'src', 'snippets', 'status-tables.md'), status);
+writeFileSync(join(root, 'apps', 'docs', 'snippets', 'status-tables.md'), status);
 console.log('status tables generated from @imzokit/protocol');

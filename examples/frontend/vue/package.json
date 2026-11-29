@@ -1,0 +1,23 @@
+{
+  "name": "@examples/frontend-vue",
+  "private": true,
+  "type": "module",
+  "description": "E-IMZO login and signing with Vue 3 composables from @imzokit/vue.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@examples/shared": "workspace:*",
+    "@imzokit/vue": "workspace:^",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "typescript": "catalog:ts6",
+    "vite": "^8.0.0",
+    "vue-tsc": "^3.0.0"
+  }
+}

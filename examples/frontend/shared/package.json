@@ -1,0 +1,17 @@
+{
+  "name": "@examples/shared",
+  "private": true,
+  "type": "module",
+  "description": "What every frontend example shares: the backend API client, demo mode and styles.",
+  "exports": {
+    "./api": "./api.ts",
+    "./imzo": "./imzo.ts",
+    "./vite": "./vite.ts",
+    "./style.css": "./style.css"
+  },
+  "dependencies": {
+    "@imzokit/core": "workspace:^",
+    "@imzokit/gost": "workspace:^",
+    "@imzokit/testing": "workspace:^"
+  }
+}

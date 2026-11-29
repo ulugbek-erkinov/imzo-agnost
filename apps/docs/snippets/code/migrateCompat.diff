@@ -1,0 +1,2 @@
+- import { EIMZOClient, CAPIWS } from 'imzo-agnost';
++ import { EIMZOClient, CAPIWS } from '@imzokit/compat';

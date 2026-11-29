@@ -1,0 +1,100 @@
+:root {
+  color-scheme: light dark;
+  --accent: #0b7a5b;
+  --line: color-mix(in oklab, currentColor 15%, transparent);
+  font:
+    16px / 1.5 system-ui,
+    sans-serif;
+}
+body {
+  max-width: 44rem;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+h1 {
+  font-size: 1.5rem;
+  margin: 0 0 0.25rem;
+}
+section {
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+  margin: 1rem 0;
+}
+h2 {
+  font-size: 1.1rem;
+  margin: 0 0 0.75rem;
+}
+.status {
+  color: color-mix(in oklab, currentColor 70%, transparent);
+}
+.badge {
+  background: #f4b400;
+  color: #222;
+  border-radius: 0.25rem;
+  padding: 0 0.4rem;
+  font-size: 0.8rem;
+}
+.row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+select,
+textarea,
+button {
+  font: inherit;
+}
+select,
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--line);
+  background: transparent;
+}
+textarea {
+  min-height: 5rem;
+  margin-bottom: 0.5rem;
+}
+button {
+  background: var(--accent);
+  color: #fff;
+  border: 0;
+  border-radius: 0.5rem;
+  padding: 0.55rem 1rem;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: progress;
+}
+button.secondary {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+.qr svg {
+  width: 12rem;
+  height: 12rem;
+  background: #fff;
+  padding: 0.5rem;
+  border-radius: 0.5rem;
+}
+.ok {
+  color: var(--accent);
+}
+.error {
+  color: #c62828;
+}
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 1rem;
+  margin: 0.5rem 0 0;
+}
+dt {
+  font-weight: 600;
+}

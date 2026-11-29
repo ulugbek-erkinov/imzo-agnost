@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "ImzoKit",
+    "slug": "imzokit-example",
+    "version": "1.0.0",
+    "scheme": "imzokit-example",
+    "android": { "package": "uz.imzokit.example" },
+    "ios": { "bundleIdentifier": "uz.imzokit.example" },
+    "plugins": ["@imzokit/react-native"]
+  }
+}
