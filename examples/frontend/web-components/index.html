@@ -84,16 +84,17 @@
         response.ok ? showUser(body) : fail(new Error(body.error?.message));
       };
 
-      // Signing: keep the button's data in sync with the textarea, verify on imzo-signed.
+      // Signing: the button signs exactly these bytes (UTF-8 of the textarea); verify on imzo-signed.
       const sign = $('sign');
-      sign.data = $('document').value;
-      $('document').oninput = (e) => (sign.data = e.target.value);
+      const bytes = () => new TextEncoder().encode($('document').value);
+      sign.data = bytes();
+      $('document').addEventListener('input', () => (sign.data = bytes()));
       sign.addEventListener('imzo-error', (e) => fail(e.detail));
       sign.addEventListener('imzo-signed', async (e) => {
         const response = await fetch('/api/documents/verify', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({ document: btoa(String.fromCharCode(...new TextEncoder().encode(sign.data))), pkcs7: e.detail.pkcs7 }),
+          body: JSON.stringify({ document: btoa(String.fromCharCode(...sign.data)), pkcs7: e.detail.pkcs7 }),
         });
         const body = await response.json();
         if (!response.ok) return fail(new Error(body.error?.message));
