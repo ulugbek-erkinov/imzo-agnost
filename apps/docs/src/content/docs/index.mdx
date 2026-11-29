@@ -1,0 +1,44 @@
+---
+title: "ImzoKit — E-IMZO uchun zamonaviy SDK"
+description: "E-IMZO elektron raqamli imzo (ERI) integratsiyasi uchun TypeScript SDK: kompyuterdagi E-IMZO, telefondagi ID-karta va e-imzo-server. React, Vue, Angular, Node.js, Laravel uchun tayyor."
+template: splash
+hero:
+  title: "E-IMZO uchun zamonaviy SDK"
+  tagline: "Kompyuterdagi E-IMZO, telefondagi ID-karta va e-imzo-server: bitta tiplangan API. React, Vue, Angular, Svelte, Node.js, Laravel."
+  image:
+    file: ../../assets/logo.svg
+  actions:
+    - text: "Boshlash"
+      link: start/quickstart/
+      icon: right-arrow
+    - text: GitHub
+      link: https://github.com/ulugbek-erkinov/imzokit
+      icon: external
+      variant: minimal
+---
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<CardGrid>
+  <Card title="Bitta API, barcha kanallar" icon="puzzle">
+    Kompyuterdagi E-IMZO (PFX, ID-karta, BAIK, CKC), telefondagi E-IMZO ID-CARD ilovasi va e-imzo-server: hammasi bitta tiplangan API orqali.
+  </Card>
+  <Card title="E-IMZO 6.3.7 bilan aniq mos" icon="approve-check">
+    Metodlar E-IMZO ning oʻz `apidoc` javobidan generatsiya qilinadi: 11 plagin, 43 metod.
+  </Card>
+  <Card title="Xavfsiz sukut boʻyicha" icon="shield">
+    Kalit IDlari faqat xotirada, `/backend/*` brauzerga tushmaydi, VPN uzilishi “notoʻgʻri imzo” deb koʻrsatilmaydi.
+  </Card>
+  <Card title="Har bir framework uchun" icon="seti:react">
+    React, Next.js, Vue, Nuxt, Angular, Svelte, Web Components, React Native, Express, Hono, NestJS, Laravel, Django.
+  </Card>
+</CardGrid>
+
+## 30 soniyada
+
+```sh
+npm i @imzokit/core
+```
+
+<LinkCard title="Tezkor boshlash" description="Birinchi imzo: kalitlar roʻyxati, imzolash, backendda tekshirish." href="./start/quickstart/" />
+<LinkCard title="Framework tanlang" description="React, Vue, Angular, Svelte, Laravel, Django va boshqalar uchun alohida qoʻllanmalar." href="./frameworks/react/" />
+<LinkCard title="imzo-agnost dan oʻtish" description="Eski API @imzokit/compat orqali ishlashda davom etadi." href="./migrate/" />

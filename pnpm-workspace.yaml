@@ -36,6 +36,8 @@ minimumReleaseAgeExclude:
   - imzokit
 allowBuilds:
   lefthook: true
+  sharp: true
+  esbuild: true
 permissions:
   tsdown:
     skills: false

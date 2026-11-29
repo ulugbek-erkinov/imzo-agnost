@@ -1,0 +1,15 @@
+---
+title: "Node.js / Express bilan E-IMZO"
+description: "Node.js / Express ilovasida E-IMZO elektron raqamli imzosi (ERI): kalitlar roʻyxati, imzolash, ID-karta va backendda tekshirish. ImzoKit bilan toʻliq misol."
+---
+import { Code } from '@astrojs/starlight/components';
+import * as s from '~/snippets/code.ts';
+
+`imzoFrontendProxy` faqat ruxsat etilgan `/frontend/*` yoʻllarini uzatadi; `/backend/*` hech qachon. `@imzokit/server` Host sarlavhasini `node:http` orqali yuboradi, chunki `fetch` uni oʻchirib yuboradi.
+
+## Oʻrnatish
+
+<Code code={s.install.server} lang="sh" />
+
+<Code code={s.express} lang="ts" title="server.ts" />
+

@@ -1,0 +1,17 @@
+---
+title: "E-IMZO with Angular"
+description: "E-IMZO digital signatures in Angular: list keys, sign, mobile ID card and backend verification. A complete ImzoKit example."
+---
+import { Code } from '@astrojs/starlight/components';
+import * as s from '~/snippets/code.ts';
+
+`provideImzo()` and `injectImzo()` need no decorators; state is an Angular signal. zone.js is not required.
+
+## Install
+
+<Code code={s.install.angular} lang="sh" />
+
+<Code code={s.angular} lang="ts" title="app.config.ts" />
+
+<Code code={s.angularComponent} lang="ts" title="login.component.ts" />
+

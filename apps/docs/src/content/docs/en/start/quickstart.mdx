@@ -1,0 +1,28 @@
+---
+title: "Quickstart"
+description: "Your first E-IMZO signature in 5 minutes: install, list keys, sign, and verify on the backend with e-imzo-server."
+---
+import { Code, Steps } from '@astrojs/starlight/components';
+import * as s from '~/snippets/code.ts';
+
+<Steps>
+
+1. Install:
+
+   <Code code={s.install.web} lang="sh" />
+
+2. In the browser, pick a key and sign the challenge:
+
+   <Code code={s.quickstartBrowser} lang="ts" title="login.ts" />
+
+3. On the backend, verify the signature (`/backend/*` is called from your server only):
+
+   <Code code={s.quickstartServer} lang="ts" title="server.ts" />
+
+4. Check that everything works on your computer:
+
+   <Code code={s.install.cli} lang="sh" />
+
+</Steps>
+
+Results carry a `kind`: `ok`, `rejected` (bad signature, expired certificate) or `infrastructure` (VPN down: do not tell the user the signature is invalid, retry later).

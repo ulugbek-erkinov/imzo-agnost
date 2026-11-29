@@ -1,0 +1,36 @@
+---
+title: "Installation"
+description: "Install ImzoKit: which package to use for React, Vue, Angular, Svelte, Web Components, React Native and Node.js. Node.js 22+ (26 LTS recommended)."
+---
+import { Code, Tabs, TabItem } from '@astrojs/starlight/components';
+import * as s from '~/snippets/code.ts';
+
+Requirements: a modern browser, Node.js 22 or newer (26 LTS recommended), and E-IMZO on the user's computer (for the desktop channel).
+
+<Tabs syncKey="pkg">
+  <TabItem label="React"><Code code={s.install.react} lang="sh" /></TabItem>
+  <TabItem label="Vue"><Code code={s.install.vue} lang="sh" /></TabItem>
+  <TabItem label="Angular"><Code code={s.install.angular} lang="sh" /></TabItem>
+  <TabItem label="Svelte"><Code code={s.install.svelte} lang="sh" /></TabItem>
+  <TabItem label="HTML"><Code code={s.install.elements} lang="sh" /></TabItem>
+  <TabItem label="React Native"><Code code={s.install.reactNative} lang="sh" /></TabItem>
+  <TabItem label="Backend"><Code code={s.install.server} lang="sh" /></TabItem>
+</Tabs>
+
+## Packages
+
+| Package | Runs in | What it does |
+| --- | --- | --- |
+| `@imzokit/core` | Browser | Picks the channel; state, keys, signing |
+| `@imzokit/desktop` | Browser, Electron | Talks to desktop E-IMZO |
+| `@imzokit/mobile` | Browser, React Native | ID card: QR, deeplink, polling |
+| `@imzokit/server` | Node, Bun, Deno | e-imzo-server client and /frontend proxy |
+| `@imzokit/react · vue · angular · svelte` | Browser | Framework adapters |
+| `@imzokit/elements` | Any HTML page | Web Components, one file for CDNs |
+| `@imzokit/react-native` | React Native, Expo | Opens the E-IMZO ID-CARD app |
+| `@imzokit/testing` | Vitest, Jest | Fake E-IMZO and e-imzo-server |
+| `@imzokit/compat` | Browser | imzo-agnost 1.x API |
+| `imzokit` | CLI | doctor, apidoc, server, migrate |
+| `@imzokit/gost · protocol · transport` | Anywhere | OzDSt 1106, types, WebSocket |
+
+Every package is ESM-only with `sideEffects: false`; the base packages have no dependencies. Releases are published from GitHub Actions with npm provenance.

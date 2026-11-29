@@ -1,0 +1,17 @@
+---
+title: "E-IMZO with Laravel / PHP"
+description: "E-IMZO digital signatures in Laravel / PHP: list keys, sign, mobile ID card and backend verification. A complete ImzoKit example."
+---
+import { Code } from '@astrojs/starlight/components';
+import * as s from '~/snippets/code.ts';
+
+Use the Web Components (or any ImzoKit package) in the browser and call e-imzo-server with Laravel's HTTP client. The `Host` and `X-Real-IP` headers are required.
+
+## Install
+
+<Code code={s.install.elements} lang="sh" />
+
+<Code code={s.laravel} lang="php" title="routes/api.php" />
+
+<Code code={s.webComponents} lang="html" title="resources/views/login.blade.php" />
+

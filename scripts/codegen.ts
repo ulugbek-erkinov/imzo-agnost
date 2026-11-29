@@ -6,51 +6,14 @@
  *
  * Take a fresh snapshot from a machine with E-IMZO running: `npx imzokit apidoc --out spec/apidoc`.
  */
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-
-interface ApidocArgument {
-  name: string;
-  optional: boolean;
-  description: string;
-}
-interface ApidocFunction {
-  plugin: string;
-  name: string;
-  description: string;
-  arguments: ApidocArgument[];
-}
-interface ApidocPlugin {
-  name: string;
-  description: string;
-  functions: ApidocFunction[];
-}
-interface Snapshot {
-  version: { major: string; minor: string; patch: string; edition: string };
-  plugins: ApidocPlugin[];
-}
+import { type ApidocArgument, latestSnapshot } from './lib/apidoc.ts';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
-const specDir = join(root, 'spec', 'apidoc');
 const outFile = join(root, 'packages', 'protocol', 'src', 'generated', 'methods.ts');
-
-const semver = (f: string): number[] =>
-  f
-    .replace(/^v|\.json$/g, '')
-    .split('.')
-    .map(Number);
-const newest = readdirSync(specDir)
-  .filter((f) => /^v\d+\.\d+\.\d+\.json$/.test(f))
-  .toSorted((a, b) => {
-    const [x, y] = [semver(a), semver(b)];
-    for (let i = 0; i < 3; i++) if (x[i] !== y[i]) return (x[i] ?? 0) - (y[i] ?? 0);
-    return 0;
-  })
-  .at(-1);
-if (!newest) throw new Error(`No apidoc snapshot in ${specDir}`);
-
-const snap = JSON.parse(readFileSync(join(specDir, newest), 'utf8')) as Snapshot;
+const { file: newest, snapshot: snap } = latestSnapshot();
 const version = `${snap.version.major}.${snap.version.minor}.${snap.version.patch}`;
 
 const doc = (text: string, indent: string): string =>

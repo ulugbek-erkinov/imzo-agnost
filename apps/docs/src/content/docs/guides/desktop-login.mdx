@@ -1,0 +1,17 @@
+---
+title: "E-IMZO bilan kirish (kompyuter)"
+description: "Foydalanuvchini ERI orqali tizimga kiritish: challenge olish, E-IMZO da imzolash va /backend/auth orqali tekshirish. PFX, ID-karta, BAIK va CKC uchun."
+---
+import { Aside, Code, Steps } from '@astrojs/starlight/components';
+import * as s from '~/snippets/code.ts';
+
+Oqim: server challenge beradi → foydalanuvchi uni E-IMZO da imzolaydi → backend `/backend/auth` orqali tekshiradi va sessiya ochadi.
+
+<Code code={s.desktopLoginFront} lang="ts" title="Brauzer" />
+<Code code={s.quickstartServer} lang="ts" title="Backend" />
+
+<Aside type="caution">
+`/frontend/challenge` javobini hech qachon keshlamang. ImzoKit proksisi `Cache-Control: no-store` qoʻyadi.
+</Aside>
+
+`await using` bloki tugaganda kalit E-IMZO dan chiqariladi (`unload_key`). Bir sahifada qayta-qayta imzolash uchun `client.ring.get(key)` dan foydalaning: E-IMZO parolni eslab qoladi (foydalanuvchi belgilasa 6 soat, aks holda 1 daqiqa).

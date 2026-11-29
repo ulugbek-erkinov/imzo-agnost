@@ -1,0 +1,19 @@
+---
+title: "Next.js bilan E-IMZO"
+description: "Next.js ilovasida E-IMZO elektron raqamli imzosi (ERI): kalitlar roʻyxati, imzolash, ID-karta va backendda tekshirish. ImzoKit bilan toʻliq misol."
+---
+import { Code } from '@astrojs/starlight/components';
+import * as s from '~/snippets/code.ts';
+
+E-IMZO foydalanuvchi kompyuterida ishlaydi, shuning uchun provayder `'use client'` komponentida boʻladi. Route handler `/frontend/*` ni e-imzo-server ga uzatadi, `/api/login` esa `/backend/auth` ni serverdan chaqiradi.
+
+## Oʻrnatish
+
+<Code code={s.install.react} lang="sh" />
+
+<Code code={s.nextClient} lang="tsx" title="app/providers.tsx" />
+
+<Code code={s.nextRoute} lang="ts" title="app/frontend/[...path]/route.ts" />
+
+<Code code={s.nextLogin} lang="ts" title="app/api/login/route.ts" />
+

@@ -1,0 +1,22 @@
+---
+title: "Run e-imzo-server"
+description: "Run e-imzo-server with Docker, Nginx and Redis: config.properties, the VPN key, isolating /frontend from /backend, and health checks."
+---
+import { Aside, Code, Steps } from '@astrojs/starlight/components';
+import * as s from '~/snippets/code.ts';
+
+<Aside type="danger">
+e-imzo-server is distributed only through the developer's official Telegram channel, under contract. Do not use public Docker images.
+</Aside>
+
+<Code code={s.dockerCompose} lang="yaml" title="docker-compose.yml" />
+<Code code={s.configProperties} lang="properties" title="config.properties" />
+<Code code={s.nginx} lang="nginx" title="nginx.conf" />
+
+## Check it
+
+<Code code={s.health} lang="ts" />
+
+- It needs JRE 1.8. Version 1.x starts with `java -jar e-imzo-server.jar config.properties`, version 2.x with `start --config config.properties`.
+- Never mix test and production VPN keys; that causes `ocsp url is disallowed`.
+- Two or more servers must share one Redis (`cache.type=redis`).

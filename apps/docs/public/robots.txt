@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ulugbek-erkinov.github.io/imzokit/sitemap-index.xml

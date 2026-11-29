@@ -1,0 +1,11 @@
+/* ImzoKit brand: E-IMZO blue. Starlight derives the rest of the palette. */
+:root {
+  --sl-color-accent-low: #0a2747;
+  --sl-color-accent: #3d8fe0;
+  --sl-color-accent-high: #cfe6ff;
+}
+:root[data-theme='light'] {
+  --sl-color-accent-low: #d6eaff;
+  --sl-color-accent: #0b6bcb;
+  --sl-color-accent-high: #0a2f57;
+}

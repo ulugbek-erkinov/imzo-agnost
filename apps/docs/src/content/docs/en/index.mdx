@@ -1,0 +1,44 @@
+---
+title: "ImzoKit — a modern SDK for E-IMZO"
+description: "TypeScript SDK for E-IMZO, Uzbekistan's electronic digital signature: desktop E-IMZO, mobile ID-card and e-imzo-server. Ready for React, Vue, Angular, Node.js and Laravel."
+template: splash
+hero:
+  title: "A modern SDK for E-IMZO"
+  tagline: "Desktop E-IMZO, mobile ID-card and e-imzo-server behind one typed API. React, Vue, Angular, Svelte, Node.js, Laravel."
+  image:
+    file: ../../../assets/logo.svg
+  actions:
+    - text: "Get started"
+      link: start/quickstart/
+      icon: right-arrow
+    - text: GitHub
+      link: https://github.com/ulugbek-erkinov/imzokit
+      icon: external
+      variant: minimal
+---
+import { Card, CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+<CardGrid>
+  <Card title="One API, every channel" icon="puzzle">
+    Desktop E-IMZO (PFX, ID card, BAIK, CKC), the E-IMZO ID-CARD phone app and e-imzo-server, all through one typed API.
+  </Card>
+  <Card title="Matches E-IMZO 6.3.7 exactly" icon="approve-check">
+    Methods are generated from E-IMZO's own `apidoc` reply: 11 plugins, 43 methods.
+  </Card>
+  <Card title="Secure by default" icon="shield">
+    Key ids live in memory only, `/backend/*` never reaches the browser, a VPN outage is never reported as a bad signature.
+  </Card>
+  <Card title="For every framework" icon="seti:react">
+    React, Next.js, Vue, Nuxt, Angular, Svelte, Web Components, React Native, Express, Hono, NestJS, Laravel, Django.
+  </Card>
+</CardGrid>
+
+## In 30 seconds
+
+```sh
+npm i @imzokit/core
+```
+
+<LinkCard title="Quickstart" description="Your first signature: list keys, sign, verify on the backend." href="./start/quickstart/" />
+<LinkCard title="Pick your framework" description="Dedicated guides for React, Vue, Angular, Svelte, Laravel, Django and more." href="./frameworks/react/" />
+<LinkCard title="Coming from imzo-agnost" description="The old API keeps working through @imzokit/compat." href="./migrate/" />

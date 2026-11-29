@@ -1,0 +1,28 @@
+---
+title: "Tezkor boshlash"
+description: "E-IMZO bilan birinchi imzo 5 daqiqada: paketni oʻrnating, kalitlarni oling, imzolang va backendda e-imzo-server orqali tekshiring."
+---
+import { Code, Steps } from '@astrojs/starlight/components';
+import * as s from '~/snippets/code.ts';
+
+<Steps>
+
+1. Oʻrnating:
+
+   <Code code={s.install.web} lang="sh" />
+
+2. Brauzerda kalit tanlang va challenge ni imzolang:
+
+   <Code code={s.quickstartBrowser} lang="ts" title="login.ts" />
+
+3. Backendda imzoni tekshiring (`/backend/*` faqat serverdan chaqiriladi):
+
+   <Code code={s.quickstartServer} lang="ts" title="server.ts" />
+
+4. Kompyuteringizda hammasi ishlayotganini tekshiring:
+
+   <Code code={s.install.cli} lang="sh" />
+
+</Steps>
+
+Natija `kind` maydoniga ega: `ok`, `rejected` (imzo notoʻgʻri, sertifikat muddati oʻtgan) yoki `infrastructure` (VPN uzilgan; foydalanuvchiga “imzo notoʻgʻri” demang, keyinroq qayta urinib koʻring).

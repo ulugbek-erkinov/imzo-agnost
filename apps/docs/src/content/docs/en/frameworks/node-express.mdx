@@ -1,0 +1,15 @@
+---
+title: "E-IMZO with Node.js / Express"
+description: "E-IMZO digital signatures in Node.js / Express: list keys, sign, mobile ID card and backend verification. A complete ImzoKit example."
+---
+import { Code } from '@astrojs/starlight/components';
+import * as s from '~/snippets/code.ts';
+
+`imzoFrontendProxy` forwards only the allowed `/frontend/*` routes, never `/backend/*`. `@imzokit/server` sends the Host header through `node:http`, because `fetch` drops it.
+
+## Install
+
+<Code code={s.install.server} lang="sh" />
+
+<Code code={s.express} lang="ts" title="server.ts" />
+

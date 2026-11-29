@@ -1,0 +1,17 @@
+---
+title: "Laravel / PHP bilan E-IMZO"
+description: "Laravel / PHP ilovasida E-IMZO elektron raqamli imzosi (ERI): kalitlar roʻyxati, imzolash, ID-karta va backendda tekshirish. ImzoKit bilan toʻliq misol."
+---
+import { Code } from '@astrojs/starlight/components';
+import * as s from '~/snippets/code.ts';
+
+Brauzer tomonida Web Components (yoki istalgan ImzoKit paketi), backendda e-imzo-server ni Laravel HTTP mijozi bilan chaqiring. `Host` va `X-Real-IP` sarlavhalari majburiy.
+
+## Oʻrnatish
+
+<Code code={s.install.elements} lang="sh" />
+
+<Code code={s.laravel} lang="php" title="routes/api.php" />
+
+<Code code={s.webComponents} lang="html" title="resources/views/login.blade.php" />
+
