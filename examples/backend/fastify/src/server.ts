@@ -1,3 +1,4 @@
+import rateLimit from '@fastify/rate-limit';
 import { createImzoHandlers, createImzoServer, type RequestContext } from '@imzokit/server';
 import { forward } from '@imzokit/server/proxy';
 import Fastify, { type FastifyRequest } from 'fastify';
@@ -5,6 +6,7 @@ import Fastify, { type FastifyRequest } from 'fastify';
 const IMZO_SERVER_URL = process.env.IMZO_SERVER_URL ?? 'http://127.0.0.1:8080';
 const IMZO_HOST = process.env.IMZO_HOST ?? 'localhost';
 const PORT = Number(process.env.PORT ?? 3000);
+const RATE_LIMIT = Number(process.env.RATE_LIMIT_PER_MINUTE ?? 30);
 
 const eimzo = createImzoServer({ baseUrl: IMZO_SERVER_URL, host: IMZO_HOST });
 const api = createImzoHandlers(eimzo);
@@ -19,10 +21,14 @@ app.addContentTypeParser(
   (_req, body, done) => done(null, body),
 );
 
+// Login and verification call e-imzo-server: limit them per client IP. The /frontend
+// routes opt out below, because a phone session polls /frontend/mobile/status every 1-3 s.
+await app.register(rateLimit, { max: RATE_LIMIT, timeWindow: '1 minute' });
+
 const ctx = (req: FastifyRequest): RequestContext => ({ userIp: req.ip });
 
 // 1. Browser-facing e-imzo-server routes; anything outside the allowlist is a 404.
-app.all('/frontend/*', async (req, reply) => {
+app.all('/frontend/*', { config: { rateLimit: false } }, async (req, reply) => {
   const out = await forward(
     {
       method: req.method,

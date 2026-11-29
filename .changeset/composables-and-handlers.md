@@ -19,4 +19,6 @@ Composables for every framework and ready-made backend endpoints.
   `mobileSignStore`, `loginStore`. All share one state machine, so they behave the same.
 - `@imzokit/server`: `createImzoHandlers` (login, mobile login, document verification, health,
   mapped to 200/400/401/503), `personOf`, and `ImzoError` re-exported.
+- The `/frontend/*` proxy answers 503 (`{ status: -1 }`) when e-imzo-server is unreachable, instead
+  of letting the framework turn the network error into a 500.
 - `imzokit mock-server`: a fake e-imzo-server over HTTP for local development in any language.

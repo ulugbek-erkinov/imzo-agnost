@@ -135,4 +135,17 @@ describe('createFrontendProxy', () => {
     expect(blocked.status).toBe(404);
     expect(forwarded).toHaveLength(1);
   });
+
+  it('answers 503 in e-imzo-server shape when the upstream is unreachable', async () => {
+    const proxy = createFrontendProxy({
+      upstream: 'http://e-imzo-server:8080',
+      http: async () => {
+        throw new TypeError('fetch failed');
+      },
+    });
+    const down = await proxy(new Request('https://example.uz/frontend/challenge'), '5.6.7.8');
+    expect(down.status).toBe(503);
+    expect(down.headers.get('cache-control')).toBe('no-store');
+    expect(await down.json()).toEqual({ status: -1, message: 'e-imzo-server is unavailable' });
+  });
 });

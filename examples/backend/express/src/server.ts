@@ -1,10 +1,12 @@
 import { createImzoHandlers, createImzoServer, type RequestContext } from '@imzokit/server';
 import { imzoFrontendProxy } from '@imzokit/server/express';
 import express, { type Request } from 'express';
+import { rateLimit } from 'express-rate-limit';
 
 const IMZO_SERVER_URL = process.env.IMZO_SERVER_URL ?? 'http://127.0.0.1:8080';
 const IMZO_HOST = process.env.IMZO_HOST ?? 'localhost';
 const PORT = Number(process.env.PORT ?? 3000);
+const RATE_LIMIT = Number(process.env.RATE_LIMIT_PER_MINUTE ?? 30);
 
 const eimzo = createImzoServer({ baseUrl: IMZO_SERVER_URL, host: IMZO_HOST });
 const api = createImzoHandlers(eimzo);
@@ -18,6 +20,18 @@ const ctx = (req: Request): RequestContext => ({ userIp: req.ip ?? '' });
 // 1. Browser-facing e-imzo-server routes (/frontend/challenge, /frontend/mobile/*, ...).
 //    Only the allowlisted routes are forwarded; /backend/* is never exposed.
 app.use(imzoFrontendProxy({ upstream: IMZO_SERVER_URL, host: IMZO_HOST }));
+
+// Login and verification call e-imzo-server: limit them per client IP. The mobile status
+// polling under /frontend is left out on purpose (a phone session polls every 1-3 s).
+app.use(
+  '/api',
+  rateLimit({
+    windowMs: 60_000,
+    limit: RATE_LIMIT,
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+  }),
+);
 
 // 2. Login with a key from E-IMZO desktop: the body is the PKCS#7 of the challenge.
 app.post('/api/auth/login', express.text({ type: '*/*', limit: '64kb' }), async (req, res) => {

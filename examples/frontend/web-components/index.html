@@ -97,9 +97,15 @@
         });
         const body = await response.json();
         if (!response.ok) return fail(new Error(body.error?.message));
-        $('signed').innerHTML = body.signers
-          .map((s) => `<p class="ok">✓ ${s.name} imzoladi (${s.signingTime}), sertifikat ${s.serialNumber}</p>`)
-          .join('');
+        // Certificate fields are data, not markup: set them as text.
+        $('signed').replaceChildren(
+          ...body.signers.map((s) =>
+            Object.assign(document.createElement('p'), {
+              className: 'ok',
+              textContent: `✓ ${s.name} imzoladi (${s.signingTime}), sertifikat ${s.serialNumber}`,
+            }),
+          ),
+        );
       });
     </script>
   </body>

@@ -40,6 +40,8 @@ export interface ForwardResponse {
   headers: Record<string, string>;
 }
 
+const UNAVAILABLE = JSON.stringify({ status: -1, message: 'e-imzo-server is unavailable' });
+
 /** Framework-neutral core shared by every proxy adapter. */
 export async function forward(
   request: ForwardRequest,
@@ -59,17 +61,19 @@ export async function forward(
   };
   if (request.body !== undefined && request.body !== '')
     headers['Content-Type'] = 'application/x-www-form-urlencoded';
-  const upstream = await http({
-    method,
-    url: `${options.upstream.replace(/\/$/, '')}${route}`,
-    headers,
-    ...(request.body ? { body: request.body } : {}),
-    signal: AbortSignal.timeout(options.timeoutMs ?? 15_000),
-  });
-  return {
-    status: upstream.status,
-    body: upstream.text,
-    // Challenges and statuses must never be cached by browsers or CDNs.
-    headers: { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' },
-  };
+  // Challenges and statuses must never be cached by browsers or CDNs.
+  const json = { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-store' };
+  try {
+    const upstream = await http({
+      method,
+      url: `${options.upstream.replace(/\/$/, '')}${route}`,
+      headers,
+      ...(request.body ? { body: request.body } : {}),
+      signal: AbortSignal.timeout(options.timeoutMs ?? 15_000),
+    });
+    return { status: upstream.status, body: upstream.text, headers: json };
+  } catch {
+    // Unreachable or too slow: an outage (503) in e-imzo-server's own reply shape, never a 500.
+    return { status: 503, body: UNAVAILABLE, headers: json };
+  }
 }
