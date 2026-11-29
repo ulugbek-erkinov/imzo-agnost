@@ -2,7 +2,7 @@
   "name": "imzokit-monorepo",
   "private": true,
   "type": "module",
-  "description": "ImzoKit — TypeScript SDK for E-IMZO (Uzbekistan electronic digital signature): desktop, mobile ID-card and e-imzo-server.",
+  "description": "ImzoKit \u2014 TypeScript SDK for E-IMZO (Uzbekistan electronic digital signature): desktop, mobile ID-card and e-imzo-server.",
   "license": "ISC",
   "author": "Ulugbek Erkinov <erkinov997@gmail.com>",
   "homepage": "https://ulugbek-erkinov.github.io/imzokit/",
@@ -33,12 +33,13 @@
     "lint": "oxlint . && biome check .",
     "format": "biome format --write .",
     "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm -r --filter './packages/*' run check:package",
-    "codegen": "pnpm --filter imzokit run codegen",
+    "codegen": "node scripts/codegen.ts",
     "docs:dev": "pnpm --filter @imzokit/docs dev",
     "docs:build": "turbo run build --filter @imzokit/docs...",
     "changeset": "changeset",
     "version-packages": "changeset version",
-    "release": "turbo run build --filter './packages/*' && changeset publish"
+    "release": "turbo run build --filter './packages/*' && changeset publish",
+    "codegen:check": "node scripts/codegen.ts --check"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",

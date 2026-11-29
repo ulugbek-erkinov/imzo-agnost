@@ -3,6 +3,8 @@ import { type BytesLike, crc32Hex, ozdst1106Hex, toBytes } from '@imzokit/gost';
 /** Android package of the official E-IMZO ID-CARD app. */
 export const EIMZO_ANDROID_PACKAGE = 'uz.yt.idcard.eimzo' as const;
 export const EIMZO_PLAY_STORE_URL: string = `https://play.google.com/store/apps/details?id=${EIMZO_ANDROID_PACKAGE}`;
+/** Official iOS app "E-IMZO (ID Карта)" by the Scientific Information Center of New Technologies. */
+export const EIMZO_APP_STORE_URL = 'https://apps.apple.com/app/id1563416406' as const;
 
 /**
  * The code the E-IMZO ID-CARD app reads from a QR or deeplink:

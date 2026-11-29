@@ -1,0 +1,77 @@
+{
+  "name": "@imzokit/react-native",
+  "version": "0.1.0",
+  "description": "React Native and Expo hook for E-IMZO ID-CARD signing: opens the eimzo:// deeplink, falls back to the Play Store, polls for the result.",
+  "keywords": [
+    "e-imzo",
+    "eimzo",
+    "imzo",
+    "elektron-imzo",
+    "\u044d\u0446\u043f",
+    "eri",
+    "digital-signature",
+    "uzbekistan",
+    "pkcs7",
+    "react-native",
+    "expo",
+    "deeplink",
+    "id-card"
+  ],
+  "license": "ISC",
+  "author": "Ulugbek Erkinov <erkinov997@gmail.com>",
+  "homepage": "https://ulugbek-erkinov.github.io/imzokit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ulugbek-erkinov/imzokit.git",
+    "directory": "packages/react-native"
+  },
+  "bugs": "https://github.com/ulugbek-erkinov/imzokit/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json",
+    "./app.plugin.js": "./app.plugin.cjs"
+  },
+  "files": [
+    "dist",
+    "app.plugin.cjs"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "check:package": "publint && attw --pack --profile esm-only"
+  },
+  "dependencies": {
+    "@imzokit/core": "workspace:^",
+    "@imzokit/mobile": "workspace:^"
+  },
+  "devDependencies": {
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "react": "catalog:",
+    "@types/react": "catalog:"
+  },
+  "peerDependencies": {
+    "react": ">=19.0.0",
+    "react-native": ">=0.79.0",
+    "@expo/config-plugins": "*"
+  },
+  "peerDependenciesMeta": {
+    "@expo/config-plugins": {
+      "optional": true
+    }
+  }
+}

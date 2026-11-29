@@ -9,7 +9,7 @@ import {
   webSocketTransport,
 } from '../src/index.ts';
 
-type Behaviour = 'reply' | 'refuse' | 'silent' | 'garbage' | 'drop';
+type Behaviour = 'reply' | 'refuse' | 'refuse-node' | 'silent' | 'garbage' | 'drop';
 
 /** Minimal WebSocket double that plays one scripted behaviour per instance. */
 function fakeSocket(behaviour: Behaviour, reply: unknown = { success: true }) {
@@ -24,6 +24,11 @@ function fakeSocket(behaviour: Behaviour, reply: unknown = { success: true }) {
       super();
       instances.push(this);
       queueMicrotask(() => {
+        if (behaviour === 'refuse-node') {
+          // Node's WebSocket: only `error`, no `close`, readyState stays CONNECTING.
+          this.dispatchEvent(new Event('error'));
+          return;
+        }
         if (behaviour === 'refuse') {
           this.readyState = 3;
           this.dispatchEvent(Object.assign(new Event('close'), { code: 1006 }));
@@ -87,6 +92,13 @@ describe('webSocketTransport', () => {
 
   it('reports NOT_RUNNING when the socket never opens', async () => {
     const t = webSocketTransport({ url: 'ws://x', WebSocket: fakeSocket('refuse').WebSocket });
+    await expect(t.send({ name: 'version' })).rejects.toSatisfy((e) =>
+      isImzoError(e, 'NOT_RUNNING'),
+    );
+  });
+
+  it('reports NOT_RUNNING on Node, where a refused socket fires only "error"', async () => {
+    const t = webSocketTransport({ url: 'ws://x', WebSocket: fakeSocket('refuse-node').WebSocket });
     await expect(t.send({ name: 'version' })).rejects.toSatisfy((e) =>
       isImzoError(e, 'NOT_RUNNING'),
     );

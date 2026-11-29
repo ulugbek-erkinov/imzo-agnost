@@ -341,10 +341,8 @@ export interface QrSvgOptions {
 
 const escapeXml = (s: string): string => s.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
-/** Render as a compact SVG string: one `<path>` with a run-length encoded row per line. */
-export function qrToSvg(qr: QrCode, options: QrSvgOptions = {}): string {
-  const margin = options.margin ?? 4;
-  const full = qr.size + margin * 2;
+/** SVG path data for the dark modules (one run-length segment per horizontal run), offset by `margin`. */
+export function qrPath(qr: QrCode, margin = 4): string {
   let d = '';
   for (let y = 0; y < qr.size; y++) {
     for (let x = 0; x < qr.size; ) {
@@ -358,6 +356,14 @@ export function qrToSvg(qr: QrCode, options: QrSvgOptions = {}): string {
       x += run;
     }
   }
+  return d;
+}
+
+/** Render as a compact SVG string with a single `<path>`. */
+export function qrToSvg(qr: QrCode, options: QrSvgOptions = {}): string {
+  const margin = options.margin ?? 4;
+  const full = qr.size + margin * 2;
+  const d = qrPath(qr, margin);
   const title = options.title ? `<title>${escapeXml(options.title)}</title>` : '';
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${full} ${full}" shape-rendering="crispEdges" role="img">` +

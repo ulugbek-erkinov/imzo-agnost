@@ -76,19 +76,22 @@ export function webSocketTransport(options: WebSocketTransportOptions = {}): Tra
           );
         }
       });
-      socket.addEventListener('close', (event: CloseEvent) => {
+      /**
+       * Browsers fire `error` then `close` on a refused connection; Node's WebSocket fires only
+       * `error` and stays CONNECTING. Both paths end here, once.
+       */
+      const onFailure = (code: number | undefined): void => {
         if (settled) return;
         if (opened) {
           finish(() =>
             reject(
-              new ImzoError('INVALID_RESPONSE', `E-IMZO closed the socket (code ${event.code})`),
+              new ImzoError('INVALID_RESPONSE', `E-IMZO closed the socket (code ${code ?? '?'})`),
             ),
           );
           return;
         }
         // Never connected: either E-IMZO is not running or the browser blocked loopback access.
-        settled = true;
-        signal.removeEventListener('abort', onAbort);
+        finish(() => undefined);
         void loopbackPermission().then((state) =>
           reject(
             state === 'denied'
@@ -97,11 +100,13 @@ export function webSocketTransport(options: WebSocketTransportOptions = {}): Tra
                   'The browser blocked access to E-IMZO on 127.0.0.1 (Local Network Access)',
                 )
               : new ImzoError('NOT_RUNNING', 'E-IMZO is not running on this computer', {
-                  cause: event.code,
+                  cause: code,
                 }),
           ),
         );
-      });
+      };
+      socket.addEventListener('error', () => onFailure(undefined));
+      socket.addEventListener('close', (event: CloseEvent) => onFailure(event.code));
       return promise;
     },
   };

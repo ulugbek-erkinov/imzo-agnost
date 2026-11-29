@@ -1,0 +1,64 @@
+{
+  "name": "@imzokit/compat",
+  "version": "0.1.0",
+  "description": "Drop-in replacement for the imzo-agnost 1.x API (CAPIWS, EIMZOClient, plugin objects) running on the ImzoKit engine.",
+  "keywords": [
+    "e-imzo",
+    "eimzo",
+    "imzo",
+    "elektron-imzo",
+    "\u044d\u0446\u043f",
+    "eri",
+    "digital-signature",
+    "uzbekistan",
+    "pkcs7",
+    "imzo-agnost",
+    "migration"
+  ],
+  "license": "ISC",
+  "author": "Ulugbek Erkinov <erkinov997@gmail.com>",
+  "homepage": "https://ulugbek-erkinov.github.io/imzokit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ulugbek-erkinov/imzokit.git",
+    "directory": "packages/compat"
+  },
+  "bugs": "https://github.com/ulugbek-erkinov/imzokit/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "check:package": "publint && attw --pack --profile esm-only"
+  },
+  "dependencies": {
+    "@imzokit/desktop": "workspace:^",
+    "@imzokit/gost": "workspace:^",
+    "@imzokit/protocol": "workspace:^",
+    "@imzokit/transport": "workspace:^"
+  },
+  "devDependencies": {
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "@imzokit/testing": "workspace:^"
+  }
+}
