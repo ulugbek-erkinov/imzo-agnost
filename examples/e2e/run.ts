@@ -45,7 +45,17 @@ const BACKENDS: Record<string, Backend> = {
   },
   django: {
     dir: 'backend/django',
-    start: ['uv', 'run', '--with-requirements', 'requirements.txt', 'python', 'manage.py', 'serve'],
+    start: [
+      'uv',
+      'run',
+      '--with-requirements',
+      'requirements.txt',
+      'python',
+      'manage.py',
+      'runserver',
+      '127.0.0.1:${PORT}',
+      '--noreload',
+    ],
     boot: 120,
   },
   php: { dir: 'backend/php', start: ['php', '-S', '127.0.0.1:${PORT}', 'public/index.php'] },
