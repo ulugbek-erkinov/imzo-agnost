@@ -1,4 +1,4 @@
-import 'reflect-metadata';
+import 'reflect-metadata'; // oxlint-disable-line import/no-unassigned-import
 import { imzoFrontendProxy } from '@imzokit/server/express';
 import { NestFactory } from '@nestjs/core';
 import type { NestExpressApplication } from '@nestjs/platform-express';

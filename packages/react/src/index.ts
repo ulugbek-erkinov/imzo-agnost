@@ -1,14 +1,22 @@
 import {
+  type ActionState,
+  autoLoadKeys,
+  type BytesLike,
+  createAction,
   createImzo,
-  type ImzoError,
+  createLogin,
   type ImzoOptions,
   type ImzoSnapshot,
   type ImzoStore,
-  isImzoError,
   type KeyRef,
+  type LoginEndpoints,
+  type LoginOptions,
+  type LoginTarget,
   type MobileDone,
   type MobileEvent,
   type MobileIntent,
+  type MobileSessionOptions,
+  type SignOptions,
   type SignResult,
 } from '@imzokit/core';
 import {
@@ -19,12 +27,14 @@ import {
   useCallback,
   useContext,
   useEffect,
-  useRef,
+  useMemo,
   useState,
   useSyncExternalStore,
 } from 'react';
 
 export * from '@imzokit/core';
+
+type MobileOptions = Omit<MobileSessionOptions, 'endpoints' | 'intent'>;
 
 const ImzoContext = createContext<ImzoStore | null>(null);
 
@@ -66,84 +76,81 @@ export function useKeys(): {
   refresh: () => Promise<readonly KeyRef[]>;
 } {
   const store = useImzoStore();
-  const { channel, keys, keysLoading } = useImzo();
-  const requested = useRef(false);
-  useEffect(() => {
-    if (channel === 'desktop' && !requested.current) {
-      requested.current = true;
-      void store.refreshKeys().catch(() => undefined);
-    }
-  }, [channel, store]);
+  const { keys, keysLoading } = useImzo();
+  useEffect(() => autoLoadKeys(store), [store]);
   const refresh = useCallback(() => store.refreshKeys(), [store]);
   return { keys, loading: keysLoading, refresh };
 }
 
-interface AsyncState<T> {
-  pending: boolean;
-  error: ImzoError | undefined;
-  result: T | undefined;
-}
-
-/** Run one async action at a time and expose its state. */
+/** Run one async action at a time and expose its state (see `createAction` in core). */
 function useAction<A extends unknown[], T>(
-  action: (...args: A) => Promise<T>,
-): AsyncState<T> & { run: (...args: A) => Promise<T> } {
-  const [state, setState] = useState<AsyncState<T>>({
-    pending: false,
-    error: undefined,
-    result: undefined,
-  });
-  const run = useCallback(
-    async (...args: A): Promise<T> => {
-      setState({ pending: true, error: undefined, result: undefined });
-      try {
-        const result = await action(...args);
-        setState({ pending: false, error: undefined, result });
-        return result;
-      } catch (error) {
-        setState({
-          pending: false,
-          error: isImzoError(error) ? error : undefined,
-          result: undefined,
-        });
-        throw error;
-      }
-    },
-    [action],
-  );
-  return { ...state, run };
+  fn: (...args: A) => Promise<T>,
+  deps: readonly unknown[],
+): ActionState<T> & { run: (...args: A) => Promise<T>; reset: () => void } {
+  // biome-ignore lint/correctness/useExhaustiveDependencies: deps are the caller's
+  const action = useMemo(() => createAction(fn), deps);
+  const state = useSyncExternalStore(action.subscribe, action.getSnapshot, action.getSnapshot);
+  return { ...state, run: action.run, reset: action.reset };
 }
 
 /** Sign with a desktop key: `const { run, pending, error, result } = useSign()`. */
-export function useSign(): AsyncState<SignResult> & {
-  run: (
-    key: KeyRef,
-    data: Parameters<ImzoStore['sign']>[1],
-    options?: Parameters<ImzoStore['sign']>[2],
-  ) => Promise<SignResult>;
+export function useSign(): ActionState<SignResult> & {
+  run: (key: KeyRef, data: BytesLike, options?: SignOptions) => Promise<SignResult>;
+  reset: () => void;
 } {
   const store = useImzoStore();
-  const sign = useCallback(
-    (...args: Parameters<ImzoStore['sign']>) => store.sign(...args),
+  return useAction(
+    (key: KeyRef, data: BytesLike, options?: SignOptions) => store.sign(key, data, options),
     [store],
   );
-  return useAction(sign);
 }
 
 /** Mobile ID-card flow; `event` holds the latest QR / deeplink / waiting event to render. */
-export function useMobileSign(): AsyncState<MobileDone> & {
+export function useMobileSign(): ActionState<MobileDone> & {
   event: MobileEvent | undefined;
-  run: (
-    intent: MobileIntent,
-    options?: Parameters<ImzoStore['mobileSign']>[2],
-  ) => Promise<MobileDone>;
+  run: (intent: MobileIntent, options?: MobileOptions) => Promise<MobileDone>;
+  reset: () => void;
 } {
   const store = useImzoStore();
   const [event, setEvent] = useState<MobileEvent>();
-  const start = useCallback(
-    (intent: MobileIntent, options?: Parameters<ImzoStore['mobileSign']>[2]) =>
-      store.mobileSign(intent, setEvent, options),
+  const action = useAction(
+    (intent: MobileIntent, options?: MobileOptions) => store.mobileSign(intent, setEvent, options),
     [store],
   );
-  return { ...useAction(start), event };
+  return { ...action, event };
+}
+
+/**
+ * The whole login: challenge, sign (desktop key or the E-IMZO mobile app), send to your backend.
+ * `result` is your backend's JSON. `event` is the latest mobile QR / deeplink / waiting event.
+ *
+ * @example
+ * const login = useLogin<{ user: Person }>();
+ * <button onClick={() => login.run(key)}>Kirish</button>
+ * <button onClick={() => login.run('mobile')}>ID-karta</button>
+ * {login.event?.type === 'qr' && <div dangerouslySetInnerHTML={{ __html: login.event.svg }} />}
+ */
+export function useLogin<U = unknown>(
+  endpoints?: LoginEndpoints,
+): ActionState<U> & {
+  event: MobileEvent | undefined;
+  run: (target: LoginTarget, options?: LoginOptions) => Promise<U>;
+  reset: () => void;
+} {
+  const store = useImzoStore();
+  const [event, setEvent] = useState<MobileEvent>();
+  // Endpoints are configuration: read once per store, like the provider options.
+  const [login] = useState(() => createLogin<U>(store, endpoints));
+  const action = useAction(
+    (target: LoginTarget, options?: LoginOptions) =>
+      login(target, {
+        ...options,
+        onEvent: (e) => {
+          setEvent(e);
+          options?.onEvent?.(e);
+        },
+      }),
+    [login],
+  );
+  return { ...action, event };
 }

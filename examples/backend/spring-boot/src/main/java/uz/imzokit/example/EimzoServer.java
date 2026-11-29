@@ -70,19 +70,23 @@ public final class EimzoServer {
     this.http = RestClient.builder().requestFactory(factory).build();
   }
 
+  /** The request with the headers e-imzo-server needs; the body only when there is one. */
+  private RestClient.RequestHeadersSpec<?> spec(String method, String path, String userIp, String body) {
+    var spec = http.method(HttpMethod.valueOf(method))
+        .uri(baseUrl + path)
+        .headers(h -> {
+          h.set("Host", host);
+          h.set("Accept", "application/json");
+          if (userIp != null && !userIp.isEmpty()) h.set("X-Real-IP", userIp);
+          if (body != null && !body.isEmpty()) h.set("Content-Type", "application/x-www-form-urlencoded");
+        });
+    return body == null || body.isEmpty() ? spec : spec.body(body);
+  }
+
   /** Send one call to e-imzo-server and return the HTTP status and raw body. */
   public Raw request(String method, String path, String userIp, String body) {
     try {
-      var spec = http.method(HttpMethod.valueOf(method))
-          .uri(baseUrl + path)
-          .headers(h -> {
-            h.set("Host", host);
-            h.set("Accept", "application/json");
-            if (userIp != null && !userIp.isEmpty()) h.set("X-Real-IP", userIp);
-            if (body != null && !body.isEmpty()) h.set("Content-Type", "application/x-www-form-urlencoded");
-          });
-      if (body != null && !body.isEmpty()) spec = spec.body(body);
-      return spec.exchange((req, res) -> new Raw(
+      return spec(method, path, userIp, body).exchange((req, res) -> new Raw(
           res.getStatusCode().value(),
           new String(res.getBody().readAllBytes(), StandardCharsets.UTF_8)));
     } catch (RestClientException e) {
@@ -90,24 +94,16 @@ public final class EimzoServer {
     }
   }
 
+  /** Like {@link #request} but the reply must be HTTP 200 with a JSON object. */
   @SuppressWarnings("unchecked")
   private Map<String, Object> call(String method, String path, String userIp, String body) {
     try {
-      Map<String, Object> reply = http.method(HttpMethod.valueOf(method))
-          .uri(baseUrl + path)
-          .headers(h -> {
-            h.set("Host", host);
-            h.set("Accept", "application/json");
-            if (userIp != null && !userIp.isEmpty()) h.set("X-Real-IP", userIp);
-            if (body != null && !body.isEmpty()) h.set("Content-Type", "application/x-www-form-urlencoded");
-          })
-          .body(body == null ? "" : body)
-          .exchange((req, res) -> {
-            if (res.getStatusCode().value() != 200) {
-              throw new Unavailable("e-imzo-server " + path + ": HTTP " + res.getStatusCode().value(), null);
-            }
-            return res.bodyTo(Map.class);
-          });
+      Map<String, Object> reply = spec(method, path, userIp, body).exchange((req, res) -> {
+        if (res.getStatusCode().value() != 200) {
+          throw new Unavailable("e-imzo-server " + path + ": HTTP " + res.getStatusCode().value(), null);
+        }
+        return res.bodyTo(Map.class);
+      });
       if (reply == null) throw new Unavailable("e-imzo-server " + path + ": empty reply", null);
       return reply;
     } catch (RestClientException e) {
