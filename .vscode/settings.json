@@ -1,27 +1,9 @@
 {
   "editor.formatOnSave": true,
-  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "editor.defaultFormatter": "biomejs.biome",
   "editor.codeActionsOnSave": {
-    "source.fixAll.eslint": "explicit",
-    "source.organizeImports": "explicit"
+    "source.organizeImports.biome": "explicit"
   },
-  "typescript.preferences.importModuleSpecifier": "relative",
-  "typescript.preferences.includePackageJsonAutoImports": "auto",
-  "eslint.workingDirectories": ["./"],
-  "eslint.validate": [
-    "javascript",
-    "javascriptreact", 
-    "typescript",
-    "typescriptreact"
-  ],
-  "files.exclude": {
-    "node_modules": true,
-    "dist": true,
-    "*.tsbuildinfo": true
-  },
-  "search.exclude": {
-    "node_modules": true,
-    "dist": true,
-    "pnpm-lock.yaml": true
-  }
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "files.exclude": { "**/node_modules": true, "**/dist": true, "**/.turbo": true }
 }

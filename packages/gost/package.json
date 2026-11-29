@@ -1,0 +1,57 @@
+{
+  "name": "@imzokit/gost",
+  "version": "0.1.0",
+  "description": "OzDSt 1106:2009 (GOST R 34.11-94) hash, CRC32, hex and Base64 helpers for E-IMZO mobile ID-card signing. Zero dependencies.",
+  "keywords": [
+    "e-imzo",
+    "eimzo",
+    "imzo",
+    "ozdst-1106",
+    "gost-34.11-94",
+    "gost",
+    "hash",
+    "crc32",
+    "uzbekistan",
+    "digital-signature",
+    "эцп"
+  ],
+  "license": "ISC",
+  "author": "Ulugbek Erkinov <erkinov997@gmail.com>",
+  "homepage": "https://ulugbek-erkinov.github.io/imzokit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ulugbek-erkinov/imzokit.git",
+    "directory": "packages/gost"
+  },
+  "bugs": "https://github.com/ulugbek-erkinov/imzokit/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "check:package": "publint && attw --pack --profile esm-only"
+  },
+  "devDependencies": {
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}
