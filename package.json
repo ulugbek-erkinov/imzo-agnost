@@ -39,7 +39,10 @@
     "changeset": "changeset",
     "version-packages": "changeset version",
     "release": "turbo run build --filter './packages/*' && changeset publish",
-    "codegen:check": "node scripts/codegen.ts --check"
+    "codegen:check": "node scripts/codegen.ts --check",
+    "mock-server": "node packages/cli/dist/cli.js mock-server",
+    "examples:e2e": "pnpm --filter @examples/e2e test --js",
+    "examples:browser": "pnpm --filter @examples/e2e browser --all"
   },
   "devDependencies": {
     "@biomejs/biome": "catalog:",

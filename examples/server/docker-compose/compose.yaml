@@ -1,0 +1,42 @@
+# e-imzo-server + Redis + nginx in front of your app.
+#   cp .env.example .env && cp config.properties.example e-imzo-server/config.properties
+#   put e-imzo-server.jar and keys/ (from E-IMZO, not public) into ./e-imzo-server
+#   docker compose up -d
+name: imzokit
+
+services:
+  e-imzo-server:
+    image: amazoncorretto:8-alpine-jre # e-imzo-server needs Java 8
+    working_dir: /e-imzo-server
+    volumes:
+      - ./e-imzo-server:/e-imzo-server:ro
+    command: java -Dfile.encoding=UTF-8 -jar e-imzo-server.jar config.properties
+    depends_on: [redis]
+    restart: unless-stopped
+    # Not published: only nginx (for /frontend/*) and your app (for /backend/*) reach it.
+    expose: ["8080"]
+
+  redis: # needed for the mobile (ID-card) flow and for running 2+ e-imzo-server instances
+    image: redis:8-alpine
+    command: ["redis-server", "--requirepass", "${REDIS_PASSWORD:?set REDIS_PASSWORD in .env}"]
+    restart: unless-stopped
+
+  app: # your backend, e.g. any example from examples/backend
+    image: ${APP_IMAGE:-ghcr.io/your-org/your-app:latest}
+    environment:
+      IMZO_SERVER_URL: http://e-imzo-server:8080
+      IMZO_HOST: ${DOMAIN:?set DOMAIN in .env}
+      PORT: "3000"
+    expose: ["3000"]
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.29-alpine
+    ports: ["80:80", "443:443"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./nginx.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./certs:/etc/nginx/certs:ro # fullchain.pem + privkey.pem for ${DOMAIN}
+    depends_on: [app, e-imzo-server]
+    restart: unless-stopped

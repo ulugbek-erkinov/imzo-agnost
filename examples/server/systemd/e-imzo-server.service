@@ -1,0 +1,26 @@
+# /etc/systemd/system/e-imzo-server.service
+#   sudo useradd --system --home /opt/e-imzo-server e-imzo
+#   sudo systemctl daemon-reload && sudo systemctl enable --now e-imzo-server
+[Unit]
+Description=e-imzo-server (E-IMZO signature verification)
+After=network-online.target redis-server.service
+Wants=network-online.target
+
+[Service]
+User=e-imzo
+WorkingDirectory=/opt/e-imzo-server
+# Java 8 (e.g. Amazon Corretto 8). config.properties: see ../docker-compose.
+ExecStart=/usr/bin/java -Dfile.encoding=UTF-8 -jar e-imzo-server.jar config.properties
+Restart=on-failure
+RestartSec=5
+
+# Hardening: the server only needs its own folder and the network.
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadOnlyPaths=/opt/e-imzo-server
+ReadWritePaths=/opt/e-imzo-server/logs
+
+[Install]
+WantedBy=multi-user.target

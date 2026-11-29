@@ -1,0 +1,25 @@
+# Caddy gets and renews the TLS certificate by itself.
+# e-imzo-server on 127.0.0.1:8080, your app on 127.0.0.1:3000.
+example.uz {
+	request_body {
+		max_size 15MB
+	}
+
+	# Browser-facing e-imzo-server routes only.
+	@frontend path_regexp ^/frontend/(challenge|timestamp/pkcs7|mobile/(auth|sign|status|upload))$
+	handle @frontend {
+		header Cache-Control "no-store"
+		reverse_proxy 127.0.0.1:8080 {
+			header_up Host {host}
+			header_up X-Real-IP {remote_host}
+		}
+	}
+
+	# The rest of e-imzo-server stays private.
+	@private path /frontend/* /backend/* /ping /info
+	respond @private 404
+
+	reverse_proxy 127.0.0.1:3000 {
+		header_up X-Real-IP {remote_host}
+	}
+}

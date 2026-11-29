@@ -1,0 +1,40 @@
+# Rendered by the nginx image: ${DOMAIN} comes from the environment.
+server {
+  listen 80;
+  server_name ${DOMAIN};
+  return 301 https://$host$request_uri;
+}
+
+server {
+  listen 443 ssl;
+  http2 on;
+  server_name ${DOMAIN};
+  ssl_certificate     /etc/nginx/certs/fullchain.pem;
+  ssl_certificate_key /etc/nginx/certs/privkey.pem;
+  client_max_body_size 15m;
+
+  # Browser-facing e-imzo-server routes, and nothing else. /frontend/mobile/upload is
+  # also called by the E-IMZO ID-card service, so it must be public.
+  location ~ ^/frontend/(challenge|timestamp/pkcs7|mobile/(auth|sign|status|upload))$ {
+    proxy_set_header Host $host;                 # your registered domain
+    proxy_set_header X-Real-IP $remote_addr;     # the user's IP
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    add_header Cache-Control "no-store" always;  # challenges must never be cached
+    proxy_pass http://e-imzo-server:8080;
+  }
+
+  # Everything else under /frontend/, all of /backend/ and the diagnostics stay private:
+  # your app talks to e-imzo-server over the internal network.
+  location /frontend/ { return 404; }
+  location /backend/  { return 404; }
+  location = /ping    { return 404; }
+  location = /info    { return 404; }
+
+  location / {
+    proxy_set_header Host $host;
+    proxy_set_header X-Real-IP $remote_addr;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+    proxy_set_header X-Forwarded-Proto $scheme;
+    proxy_pass http://app:3000;
+  }
+}
