@@ -1,0 +1,17 @@
+---
+title: "Angular bilan E-IMZO"
+description: "Angular ilovasida E-IMZO elektron raqamli imzosi (ERI): kalitlar roʻyxati, imzolash, ID-karta va backendda tekshirish. ImzoKit bilan toʻliq misol."
+---
+import { Code } from '@astrojs/starlight/components';
+import * as s from '~/snippets/code.ts';
+
+`provideImzo()` va `injectImzo()` dekoratorlarsiz ishlaydi, holat Angular signal sifatida keladi. zone.js shart emas.
+
+## Oʻrnatish
+
+<Code code={s.install.angular} lang="sh" />
+
+<Code code={s.angular} lang="ts" title="app.config.ts" />
+
+<Code code={s.angularComponent} lang="ts" title="login.component.ts" />
+

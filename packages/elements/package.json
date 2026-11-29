@@ -1,0 +1,76 @@
+{
+  "name": "@imzokit/elements",
+  "version": "0.1.0",
+  "description": "Framework-free Web Components for E-IMZO: <imzo-status>, <imzo-key-picker>, <imzo-sign-button>, <imzo-mobile-qr>. Works with plain HTML, PHP, Laravel and Django pages.",
+  "keywords": [
+    "e-imzo",
+    "eimzo",
+    "imzo",
+    "elektron-imzo",
+    "эцп",
+    "eri",
+    "digital-signature",
+    "uzbekistan",
+    "pkcs7",
+    "web-components",
+    "custom-elements",
+    "php",
+    "laravel",
+    "django"
+  ],
+  "license": "ISC",
+  "author": "Ulugbek Erkinov <erkinov997@gmail.com>",
+  "homepage": "https://ulugbek-erkinov.github.io/imzokit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ulugbek-erkinov/imzokit.git",
+    "directory": "packages/elements"
+  },
+  "bugs": "https://github.com/ulugbek-erkinov/imzokit/issues",
+  "type": "module",
+  "sideEffects": [
+    "./dist/define.js",
+    "./dist/imzokit.iife.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./define": {
+      "types": "./dist/define.d.ts",
+      "default": "./dist/define.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "check:package": "publint && attw --pack --profile esm-only"
+  },
+  "dependencies": {
+    "@imzokit/core": "workspace:^",
+    "@imzokit/mobile": "workspace:^"
+  },
+  "devDependencies": {
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "@imzokit/testing": "workspace:^",
+    "happy-dom": "catalog:"
+  },
+  "unpkg": "./dist/imzokit.iife.js",
+  "jsdelivr": "./dist/imzokit.iife.js"
+}

@@ -1,0 +1,10 @@
+---
+title: "Multiple signatures"
+description: "Combine PKCS#7 signatures when several people sign one document: verify each, compare the bytes, join step by step with /frontend/pkcs7/join."
+---
+import { Aside, Code, Steps } from '@astrojs/starlight/components';
+import * as s from '~/snippets/code.ts';
+
+<Code code={s.multiSign} lang="ts" title="Backend" />
+
+`joinAndVerify` follows the procedure from the official docs: verify each signature, compare its document with the reference bytes, join one at a time, and verify every intermediate result.

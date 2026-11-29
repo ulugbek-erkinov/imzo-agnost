@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"],
+    // Fixed-size typed arrays in the hash core; correctness is covered by the reference vectors.
+    "noUncheckedIndexedAccess": false
+  },
+  "include": ["src", "test"]
+}

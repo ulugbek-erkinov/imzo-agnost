@@ -1,0 +1,69 @@
+{
+  "algorithm": "OzDSt 1106:2009 (GOST R 34.11-94, CryptoPro 'D-A' S-box)",
+  "source": "Computed with the official pkcs.js (e-imzo-doc eimzoidcard demo) and OzDSt1106Digest.java (SampleAndroidAppCallDeeplinkEIMZO); both agree. Text inputs are hashed as UTF-8 bytes.",
+  "text": [
+    {
+      "text": "",
+      "hash": "981e5f3ca30c841487830f84fb433e13ac1101569b9c13584ac483234cd656c0"
+    },
+    {
+      "text": "a",
+      "hash": "e74c52dd282183bf37af0079c9f78055715a103f17e3133ceff1aacf2f403011"
+    },
+    {
+      "text": "abc",
+      "hash": "b285056dbf18d7392d7677369524dd14747459ed8143997e163b2986f92fd42c"
+    },
+    {
+      "text": "message digest",
+      "hash": "bc6041dd2aa401ebfa6e9886734174febdb4729aa972d60f549ac39b29721ba0"
+    },
+    {
+      "text": "The quick brown fox jumps over the lazy dog",
+      "hash": "9004294a361a508c586fe53d1f1b02746765e71b765472786e4770d565830a76"
+    },
+    {
+      "text": "This is message, length=32 bytes",
+      "hash": "2cefc2f7b7bdc514e18ea57fa74ff357e7fa17d652c75f69cb1be7893ede48eb"
+    },
+    {
+      "text": "Suppose the original message has length = 50 bytes",
+      "hash": "c3730c5cbccacf915ac292676f21e8bd4ef75331d9405e5f1a61dc3130a65011"
+    },
+    {
+      "text": "Salom, dunyo! Привет, мир! Oʻzbekiston",
+      "hash": "4573c1bfb8e31d57f07d515c956bbc6fd055ae0c0b5a6fec17ce751b38f7ebfd"
+    },
+    {
+      "text": "F8D2181DC6C02EA819B88FF3EF49BE0C",
+      "hash": "735ed03ef3aab35ee4bb80c9e94fa787112befa7ff57fe4b9b73a2710398dd7e"
+    }
+  ],
+  "bytes": [
+    {
+      "generator": "i => (i * 31 + 7) & 0xff",
+      "length": 100000,
+      "hash": "bb97db9b7f9c4109d1ead9bdc5a13dace1ddf7402e9400e0bc880ef44e05a6c2"
+    }
+  ],
+  "utf8VsOfficialWebJs": {
+    "text": "Imzo ✍️ 😀",
+    "utf8Hash": "7587444101897e39e5199cbe0201b8f910a5d63a887ecaa122ece77b5b3aae87",
+    "officialWebJsHash": "1b67351fea0f3177eaef4ca24849722675fee9b081538cf2101f54cd18f6a72e",
+    "note": "The official web pkcs.js encodes characters outside the BMP incorrectly. ImzoKit hashes real UTF-8 bytes, like the Java sample."
+  },
+  "mobileCode": {
+    "siteId": "0000",
+    "documentId": "2944F1F2",
+    "challenge": "F8D2181DC6C02EA819B88FF3EF49BE0C",
+    "code": "00002944F1F2735ed03ef3aab35ee4bb80c9e94fa787112befa7ff57fe4b9b73a2710398dd7e0404a2e3",
+    "note": "code = siteId + documentId + hash; CRC32 is computed over that string read as hex bytes, then appended as 8 lowercase hex chars."
+  },
+  "crc32Hex": [
+    {
+      "hex": "abc",
+      "crc": "059c3bf6",
+      "note": "Odd-length input: the official calcHex parses the last nibble 'c' as one byte."
+    }
+  ]
+}

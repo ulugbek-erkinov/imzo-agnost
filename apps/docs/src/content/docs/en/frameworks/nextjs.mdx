@@ -1,0 +1,19 @@
+---
+title: "E-IMZO with Next.js"
+description: "E-IMZO digital signatures in Next.js: list keys, sign, mobile ID card and backend verification. A complete ImzoKit example."
+---
+import { Code } from '@astrojs/starlight/components';
+import * as s from '~/snippets/code.ts';
+
+E-IMZO runs on the user's computer, so the provider lives in a `'use client'` component. A route handler forwards `/frontend/*` to e-imzo-server, and `/api/login` calls `/backend/auth` from the server.
+
+## Install
+
+<Code code={s.install.react} lang="sh" />
+
+<Code code={s.nextClient} lang="tsx" title="app/providers.tsx" />
+
+<Code code={s.nextRoute} lang="ts" title="app/frontend/[...path]/route.ts" />
+
+<Code code={s.nextLogin} lang="ts" title="app/api/login/route.ts" />
+

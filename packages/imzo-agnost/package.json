@@ -1,0 +1,51 @@
+{
+  "name": "imzo-agnost",
+  "version": "1.2.1",
+  "description": "imzo-agnost is now ImzoKit. This version re-exports @imzokit/compat so existing E-IMZO code keeps working; migrate to @imzokit/core.",
+  "keywords": [
+    "e-imzo",
+    "eimzo",
+    "imzo",
+    "imzokit",
+    "deprecated"
+  ],
+  "license": "ISC",
+  "author": "Ulugbek Erkinov",
+  "homepage": "https://ulugbek-erkinov.github.io/imzokit/en/migrate/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ulugbek-erkinov/imzokit.git",
+    "directory": "packages/imzo-agnost"
+  },
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json",
+    "check:package": "publint && attw --pack --profile esm-only"
+  },
+  "dependencies": {
+    "@imzokit/compat": "workspace:^"
+  },
+  "devDependencies": {
+    "tsdown": "catalog:",
+    "typescript": "catalog:"
+  }
+}

@@ -1,0 +1,15 @@
+---
+title: "E-IMZO with Hono"
+description: "E-IMZO digital signatures in Hono: list keys, sign, mobile ID card and backend verification. A complete ImzoKit example."
+---
+import { Code } from '@astrojs/starlight/components';
+import * as s from '~/snippets/code.ts';
+
+`createFrontendProxy` is a Fetch API handler: it works with Hono, Bun.serve, Deno.serve and Cloudflare Workers.
+
+## Install
+
+<Code code={s.install.server} lang="sh" />
+
+<Code code={s.hono} lang="ts" title="app.ts" />
+

@@ -1,0 +1,17 @@
+---
+title: "E-IMZO с Laravel / PHP"
+description: "ЭЦП E-IMZO в Laravel / PHP: список ключей, подписание, ID-карта и проверка на бэкенде. Полный пример с ImzoKit."
+---
+import { Code } from '@astrojs/starlight/components';
+import * as s from '~/snippets/code.ts';
+
+В браузере используйте Web Components (или любой пакет ImzoKit), на бэкенде вызывайте e-imzo-server через HTTP-клиент Laravel. Заголовки `Host` и `X-Real-IP` обязательны.
+
+## Установка
+
+<Code code={s.install.elements} lang="sh" />
+
+<Code code={s.laravel} lang="php" title="routes/api.php" />
+
+<Code code={s.webComponents} lang="html" title="resources/views/login.blade.php" />
+

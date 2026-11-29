@@ -1,0 +1,27 @@
+# ImzoKit
+
+> Open-source TypeScript SDK for E-IMZO, the electronic digital signature (ERI, ЭЦП) of Uzbekistan.
+> Desktop E-IMZO (WebSocket on 127.0.0.1:64443), the E-IMZO ID-CARD phone app (QR / eimzo:// deeplink)
+> and e-imzo-server (REST). Formerly published as imzo-agnost. Unofficial.
+
+Use these packages, not the legacy CAPIWS callback API:
+
+- `@imzokit/core`: `createImzo({ desktop, mobile })` -> `connect()`, `refreshKeys()`, `sign(key, data)`, `mobileSign(intent)`
+- `@imzokit/desktop`: `connectDesktop()`, `client.keys.all()`, `client.keys.load(ref)`, `handle.sign(data, { detached })`, `client.ring`
+- `@imzokit/mobile`: `mobileSign({ endpoints: '/frontend/mobile', intent: { auth: true } | { sign: bytes } })`
+- `@imzokit/server` (backend only): `createImzoServer({ baseUrl, host })` -> `auth`, `timestamp`, `verifyAttached`, `verifyDetached`, `joinAndVerify`, `mobile.authenticate`, `mobile.verify`, `health`. Results have `kind: 'ok' | 'rejected' | 'infrastructure'`.
+- Adapters: `@imzokit/react`, `@imzokit/vue`, `@imzokit/angular`, `@imzokit/svelte`, `@imzokit/elements`, `@imzokit/react-native`
+- Testing: `@imzokit/testing` (`mockEimzo`, `mockEimzoServer`)
+
+Rules: never call `/backend/*` from a browser; never store key ids in localStorage; treat status -1 as infrastructure, not a bad signature.
+
+## Docs
+
+- [Quickstart](https://ulugbek-erkinov.github.io/imzokit/en/start/quickstart/)
+- [Desktop login](https://ulugbek-erkinov.github.io/imzokit/en/guides/desktop-login/)
+- [Sign documents](https://ulugbek-erkinov.github.io/imzokit/en/guides/sign-documents/)
+- [Mobile ID card](https://ulugbek-erkinov.github.io/imzokit/en/guides/mobile-id-card/)
+- [e-imzo-server setup](https://ulugbek-erkinov.github.io/imzokit/en/guides/e-imzo-server/)
+- [Errors and status codes](https://ulugbek-erkinov.github.io/imzokit/en/reference/errors/)
+- [E-IMZO plugins and methods](https://ulugbek-erkinov.github.io/imzokit/en/reference/plugins/)
+- [Migrate from imzo-agnost](https://ulugbek-erkinov.github.io/imzokit/en/migrate/)

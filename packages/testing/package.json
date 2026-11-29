@@ -1,0 +1,61 @@
+{
+  "name": "@imzokit/testing",
+  "version": "0.1.0",
+  "description": "Test doubles for ImzoKit: an in-memory E-IMZO (all 11 plugins of v6.3.7) and a fake e-imzo-server fetch. Use in Vitest, Jest or Playwright.",
+  "keywords": [
+    "e-imzo",
+    "eimzo",
+    "imzo",
+    "elektron-imzo",
+    "эцп",
+    "eri",
+    "digital-signature",
+    "uzbekistan",
+    "pkcs7"
+  ],
+  "license": "ISC",
+  "author": "Ulugbek Erkinov <erkinov997@gmail.com>",
+  "homepage": "https://ulugbek-erkinov.github.io/imzokit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ulugbek-erkinov/imzokit.git",
+    "directory": "packages/testing"
+  },
+  "bugs": "https://github.com/ulugbek-erkinov/imzokit/issues",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "check:package": "publint && attw --pack --profile esm-only"
+  },
+  "dependencies": {
+    "@imzokit/protocol": "workspace:^",
+    "@imzokit/transport": "workspace:^",
+    "@imzokit/gost": "workspace:^"
+  },
+  "devDependencies": {
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

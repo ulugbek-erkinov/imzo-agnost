@@ -1,0 +1,73 @@
+{
+  "name": "@imzokit/server",
+  "version": "0.1.0",
+  "description": "Typed e-imzo-server client for Node, Bun and Deno: challenge, auth, timestamp, PKCS#7 verify, multi-signature join, mobile ID-card endpoints, health checks, plus a proxy for /frontend routes. Zero dependencies.",
+  "keywords": [
+    "e-imzo",
+    "eimzo",
+    "imzo",
+    "elektron-imzo",
+    "эцп",
+    "eri",
+    "digital-signature",
+    "uzbekistan",
+    "pkcs7"
+  ],
+  "license": "ISC",
+  "author": "Ulugbek Erkinov <erkinov997@gmail.com>",
+  "homepage": "https://ulugbek-erkinov.github.io/imzokit/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ulugbek-erkinov/imzokit.git",
+    "directory": "packages/server"
+  },
+  "bugs": "https://github.com/ulugbek-erkinov/imzokit/issues",
+  "type": "module",
+  "sideEffects": [
+    "./dist/browser.js"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "browser": "./dist/browser.js",
+      "default": "./dist/index.js"
+    },
+    "./proxy": {
+      "types": "./dist/proxy.d.ts",
+      "default": "./dist/proxy.js"
+    },
+    "./express": {
+      "types": "./dist/express.d.ts",
+      "default": "./dist/express.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "scripts": {
+    "build": "tsdown",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "vitest run",
+    "check:package": "publint && attw --pack --profile esm-only"
+  },
+  "dependencies": {
+    "@imzokit/protocol": "workspace:^",
+    "@imzokit/gost": "workspace:^"
+  },
+  "devDependencies": {
+    "tsdown": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:",
+    "@imzokit/testing": "workspace:^",
+    "@types/node": "catalog:"
+  }
+}

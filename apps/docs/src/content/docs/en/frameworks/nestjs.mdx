@@ -1,0 +1,15 @@
+---
+title: "E-IMZO with NestJS"
+description: "E-IMZO digital signatures in NestJS: list keys, sign, mobile ID card and backend verification. A complete ImzoKit example."
+---
+import { Code } from '@astrojs/starlight/components';
+import * as s from '~/snippets/code.ts';
+
+Register `ImzoServer` as a provider and inject it into controllers.
+
+## Install
+
+<Code code={s.install.server} lang="sh" />
+
+<Code code={s.nest} lang="ts" title="imzo.module.ts" />
+

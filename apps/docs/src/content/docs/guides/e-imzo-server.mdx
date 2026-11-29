@@ -1,0 +1,22 @@
+---
+title: "e-imzo-server ni ishga tushirish"
+description: "e-imzo-server ni Docker, Nginx va Redis bilan ishga tushirish: config.properties, VPN kaliti, /frontend va /backend ni ajratish, sogʻliqni tekshirish."
+---
+import { Aside, Code, Steps } from '@astrojs/starlight/components';
+import * as s from '~/snippets/code.ts';
+
+<Aside type="danger">
+e-imzo-server faqat ishlab chiquvchining rasmiy Telegram kanalidan, shartnoma asosida tarqatiladi. Ommaviy Docker obrazlaridan foydalanmang.
+</Aside>
+
+<Code code={s.dockerCompose} lang="yaml" title="docker-compose.yml" />
+<Code code={s.configProperties} lang="properties" title="config.properties" />
+<Code code={s.nginx} lang="nginx" title="nginx.conf" />
+
+## Tekshirish
+
+<Code code={s.health} lang="ts" />
+
+- JRE 1.8 kerak; 1.x versiya `java -jar e-imzo-server.jar config.properties`, 2.x versiya `start --config config.properties` bilan ishga tushadi.
+- Test va sanoat VPN kalitlarini aralashtirmang: aks holda `ocsp url is disallowed` xatosi chiqadi.
+- Ikki va undan ortiq server bitta Redis ga ulanishi kerak (`cache.type=redis`).

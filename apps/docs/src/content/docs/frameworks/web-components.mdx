@@ -1,0 +1,17 @@
+---
+title: "Web Components bilan E-IMZO"
+description: "Web Components ilovasida E-IMZO elektron raqamli imzosi (ERI): kalitlar roʻyxati, imzolash, ID-karta va backendda tekshirish. ImzoKit bilan toʻliq misol."
+---
+import { Code } from '@astrojs/starlight/components';
+import * as s from '~/snippets/code.ts';
+
+Frameworksiz istalgan sahifa uchun: PHP, Laravel Blade, Django, WordPress. Bitta `<script>` (taxminan 15 KB gzip). Elementlar `innerHTML` ishlatmaydi, qatʼiy CSP va Trusted Types bilan ishlaydi. Matnlar oʻzbek, rus va ingliz tillarida (`lang` atributi boʻyicha).
+
+## Oʻrnatish
+
+<Code code={s.install.elements} lang="sh" />
+
+<Code code={s.webComponents} lang="html" title="index.html" />
+
+<Code code={s.webComponentsStyle} lang="css" title="styles.css" />
+

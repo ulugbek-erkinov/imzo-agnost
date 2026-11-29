@@ -1,0 +1,17 @@
+---
+title: "E-IMZO with Nuxt"
+description: "E-IMZO digital signatures in Nuxt: list keys, sign, mobile ID card and backend verification. A complete ImzoKit example."
+---
+import { Code } from '@astrojs/starlight/components';
+import * as s from '~/snippets/code.ts';
+
+The plugin runs on the client only (`.client.ts`). A Nitro server route forwards `/frontend/*` to e-imzo-server.
+
+## Install
+
+<Code code={s.install.vue} lang="sh" />
+
+<Code code={s.nuxtPlugin} lang="ts" title="plugins/imzokit.client.ts" />
+
+<Code code={s.nuxtProxy} lang="ts" title="server/routes/frontend/[...path].ts" />
+
