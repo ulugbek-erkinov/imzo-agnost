@@ -378,6 +378,40 @@ importers:
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.6
+      playwright-core:
+        specifier: ^1.55.0
+        version: 1.65.1
+
+  examples/frontend/shared:
+    dependencies:
+      '@imzokit/core':
+        specifier: workspace:^
+        version: link:../../../packages/core
+      '@imzokit/gost':
+        specifier: workspace:^
+        version: link:../../../packages/gost
+      '@imzokit/testing':
+        specifier: workspace:^
+        version: link:../../../packages/testing
+
+  examples/frontend/vanilla:
+    dependencies:
+      '@examples/shared':
+        specifier: workspace:*
+        version: link:../shared
+      '@imzokit/core':
+        specifier: workspace:^
+        version: link:../../../packages/core
+    devDependencies:
+      '@types/node':
+        specifier: 'catalog:'
+        version: 26.6.6
+      typescript:
+        specifier: 'catalog:'
+        version: 7.0.2
+      vite:
+        specifier: ^8.0.0
+        version: 8.3.8(@types/node@26.6.6)(terser@5.51.4)(yaml@2.9.1)
 
   packages/angular:
     dependencies:
@@ -3961,6 +3995,11 @@ packages:
 
   pino@10.4.0:
     resolution: {integrity: sha512-bk1ZMTwG/Vymx+zPoa28MhNzucFvXJWp3csrSuxuHPSMeUettaCoQ5Jvg07mtC4JGNpcfTwz41oVCnNgBK9+vA==}
+    hasBin: true
+
+  playwright-core@1.65.1:
+    resolution: {integrity: sha512-hqPpz7blSMPxWVdoeE1yiBSzXsKiVOd2k+kjCvmUywD2GPO2Dd9HfcWnq9NN0GHbNZDFgZ9JfBFr+X5/BLo0qw==}
+    engines: {node: '>=20'}
     hasBin: true
 
   plist@3.1.1:
@@ -8176,6 +8215,8 @@ snapshots:
       safe-stable-stringify: 2.5.0
       sonic-boom: 4.2.1
       thread-stream: 4.2.1
+
+  playwright-core@1.65.1: {}
 
   plist@3.1.1:
     dependencies:

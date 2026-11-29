@@ -4,13 +4,15 @@
   "type": "module",
   "description": "Runs the same HTTP contract test against every backend example, with the mock e-imzo-server.",
   "scripts": {
-    "test": "node run.ts"
+    "test": "node run.ts",
+    "browser": "node browser.ts"
   },
   "dependencies": {
     "@imzokit/testing": "workspace:^",
     "imzokit": "workspace:^"
   },
   "devDependencies": {
-    "@types/node": "catalog:"
+    "@types/node": "catalog:",
+    "playwright-core": "^1.55.0"
   }
 }

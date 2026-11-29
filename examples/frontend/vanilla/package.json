@@ -1,0 +1,20 @@
+{
+  "name": "@examples/frontend-vanilla",
+  "private": true,
+  "type": "module",
+  "description": "E-IMZO login and signing with plain TypeScript and @imzokit/core (no framework).",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@examples/shared": "workspace:*",
+    "@imzokit/core": "workspace:^"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite": "^8.0.0"
+  }
+}

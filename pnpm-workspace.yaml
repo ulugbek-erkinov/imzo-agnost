@@ -29,6 +29,11 @@ catalog:
   svelte: ^5.58.0
   "@angular/core": ^22.2.0
 
+# Angular's compiler and svelte-check still need the TypeScript 6 JavaScript API.
+catalogs:
+  ts6:
+    typescript: ~6.0.3
+
 # Supply-chain hardening: only packages listed in allowBuilds may run install scripts,
 # and nothing younger than 7 days is installed (1 day = 1440 minutes).
 minimumReleaseAge: 10080
