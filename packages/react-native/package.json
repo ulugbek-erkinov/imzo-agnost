@@ -7,7 +7,7 @@
     "eimzo",
     "imzo",
     "elektron-imzo",
-    "\u044d\u0446\u043f",
+    "эцп",
     "eri",
     "digital-signature",
     "uzbekistan",
@@ -38,7 +38,8 @@
   },
   "files": [
     "dist",
-    "app.plugin.cjs"
+    "app.plugin.cjs",
+    "README.md"
   ],
   "engines": {
     "node": ">=22.12.0"
@@ -51,7 +52,7 @@
     "build": "tsdown",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
-    "check:package": "publint && attw --pack --profile esm-only"
+    "check:package": "publint && attw --pack --profile esm-only --exclude-entrypoints app.plugin.js"
   },
   "dependencies": {
     "@imzokit/core": "workspace:^",

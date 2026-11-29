@@ -7,7 +7,7 @@
     "eimzo",
     "imzo",
     "elektron-imzo",
-    "\u044d\u0446\u043f",
+    "эцп",
     "eri",
     "digital-signature",
     "uzbekistan",
@@ -34,7 +34,8 @@
     "./package.json": "./package.json"
   },
   "files": [
-    "dist"
+    "dist",
+    "README.md"
   ],
   "engines": {
     "node": ">=22.12.0"

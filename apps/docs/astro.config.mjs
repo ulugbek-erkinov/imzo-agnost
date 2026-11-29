@@ -27,7 +27,8 @@ const jsonLd = {
   programmingLanguage: ['TypeScript', 'JavaScript'],
   runtimePlatform: ['Browser', 'Node.js', 'React Native'],
   license: 'https://opensource.org/licenses/ISC',
-  keywords: 'e-imzo, imzo, eimzo, elektron raqamli imzo, ERI, ЭЦП, электронная подпись, PKCS#7, Uzbekistan',
+  keywords:
+    'e-imzo, imzo, eimzo, elektron raqamli imzo, ERI, ЭЦП, электронная подпись, PKCS#7, Uzbekistan',
   inLanguage: ['uz', 'ru', 'en'],
   author: { '@type': 'Person', name: 'Ulugbek Erkinov', url: 'https://github.com/ulugbek-erkinov' },
 };
@@ -117,7 +118,13 @@ export default defineConfig({
         {
           label: 'Maʼlumotnoma',
           translations: { en: 'Reference', ru: 'Справочник' },
-          items: ['reference/packages', 'reference/errors', 'reference/plugins', 'migrate', 'troubleshooting'],
+          items: [
+            'reference/packages',
+            'reference/errors',
+            'reference/plugins',
+            'migrate',
+            'troubleshooting',
+          ],
         },
       ],
     }),

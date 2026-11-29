@@ -1,0 +1,5 @@
+# Cryptography and the E-IMZO wire protocol need a second pair of eyes.
+* @ulugbek-erkinov
+/packages/gost/ @ulugbek-erkinov
+/packages/transport/ @ulugbek-erkinov
+/packages/server/ @ulugbek-erkinov
