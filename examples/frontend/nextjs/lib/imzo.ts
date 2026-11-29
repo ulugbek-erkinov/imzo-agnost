@@ -21,6 +21,10 @@ export const clientIp = (request: Request): string =>
   request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
   '127.0.0.1';
 
+/** Route handler for app/frontend/[...path]/route.ts: allowlisted routes only, else 404. */
+export const frontendRoute = (request: Request): Promise<Response> =>
+  proxy(request, clientIp(request));
+
 /** Copy a handler result into a Response. */
 export const json = ({ status, body }: { status: number; body: unknown }): Response =>
   Response.json(body, { status });

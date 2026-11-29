@@ -12,6 +12,7 @@ import {
 import { useState } from 'react';
 import { MobilePrompt } from './MobilePrompt.tsx';
 
+// #region app
 export function App() {
   const imzo = useImzo(); // connection state: status, channel, version, keys…
   const { keys } = useKeys(); // desktop keys, loaded when E-IMZO is ready
@@ -30,7 +31,9 @@ export function App() {
     </>
   );
 }
+// #endregion app
 
+// #region login
 function LoginSection(props: {
   keys: readonly KeyRef[];
   selected: KeyRef | undefined;
@@ -94,7 +97,9 @@ function LoginSection(props: {
     </section>
   );
 }
+// #endregion login
 
+// #region sign
 function SignSection({ selected }: { selected: KeyRef | undefined }) {
   const [text, setText] = useState('Shartnoma №1. Tomonlar quyidagilarga kelishdilar…');
   const sign = useSign(); // { run, pending, error, result }
@@ -128,3 +133,4 @@ function SignSection({ selected }: { selected: KeyRef | undefined }) {
     </section>
   );
 }
+// #endregion sign

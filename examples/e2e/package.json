@@ -4,7 +4,7 @@
   "type": "module",
   "description": "Runs the same HTTP contract test against every backend example, with the mock e-imzo-server.",
   "scripts": {
-    "test": "node run.ts",
+    "contract": "node run.ts",
     "browser": "node browser.ts"
   },
   "dependencies": {

@@ -19,9 +19,24 @@
       {
         "allowWithDecorator": true
       }
+    ],
+    "import/no-unassigned-import": [
+      "warn",
+      {
+        "allow": ["**/*.css", "virtual:*", "reflect-metadata", "server-only"]
+      }
     ]
   },
-  "ignorePatterns": ["**/dist/**", "**/.astro/**", "**/generated/**", "spec/**"],
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/.vitepress/cache/**",
+    "**/.vitepress/dist/**",
+    "**/.next/**",
+    "**/.angular/**",
+    "**/generated/**",
+    "spec/**",
+    "apps/docs/snippets/**"
+  ],
   "overrides": [
     {
       "files": ["packages/cli/**", "**/*.test.ts", "**/scripts/**", "apps/**", "examples/**"],

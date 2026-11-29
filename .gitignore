@@ -2,7 +2,6 @@ node_modules/
 dist/
 coverage/
 .turbo/
-.astro/
 *.tsbuildinfo
 *.log
 *.tgz
@@ -10,7 +9,6 @@ coverage/
 .env
 .env.*
 !.env.example
-apps/docs/.astro/
 .angular/
 .next/
 next-env.d.ts

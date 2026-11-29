@@ -83,15 +83,17 @@ function showUser({ user }: LoginReply): void {
   );
 }
 
-$<HTMLButtonElement>('login-key').onclick = (e) =>
-  busy(e.currentTarget as HTMLButtonElement, async () => showUser(await login(selectedKey())));
+$<HTMLButtonElement>('login-key').addEventListener('click', (e) =>
+  busy(e.currentTarget as HTMLButtonElement, async () => showUser(await login(selectedKey()))),
+);
 
-$<HTMLButtonElement>('login-mobile').onclick = (e) =>
+$<HTMLButtonElement>('login-mobile').addEventListener('click', (e) =>
   busy(e.currentTarget as HTMLButtonElement, async () =>
     showUser(await login('mobile', { onEvent: showMobile })),
-  );
+  ),
+);
 
-$<HTMLButtonElement>('sign').onclick = (e) =>
+$<HTMLButtonElement>('sign').addEventListener('click', (e) =>
   busy(e.currentTarget as HTMLButtonElement, async () => {
     const text = $<HTMLTextAreaElement>('document').value;
     const { pkcs7 } = await store.sign(selectedKey(), text);
@@ -105,4 +107,5 @@ $<HTMLButtonElement>('sign').onclick = (e) =>
         }),
       );
     }
-  });
+  }),
+);

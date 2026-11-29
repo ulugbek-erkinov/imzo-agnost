@@ -16,31 +16,59 @@ Svelte, Web Components, React Native and Node.js.
 npm i @imzokit/core
 ```
 
-```ts
-import { createImzo } from '@imzokit/core';
+```tsx
+// React — the same hooks exist for Vue (composables), Angular (signals) and Svelte (stores)
+import { ImzoProvider, useKeys, useLogin } from '@imzokit/react';
 
-const imzo = createImzo({ desktop: {}, mobile: '/frontend/mobile' });
-const state = await imzo.connect(); // desktop E-IMZO, or the phone ID-card flow as a fallback
-
-if (state.channel === 'desktop') {
-  const [key] = await imzo.refreshKeys(); // PFX, YTKS, ID card, BAIK, CKC
-  const { pkcs7 } = await imzo.sign(key, 'Hujjat matni');
+function Login() {
+  const { keys } = useKeys();                    // desktop keys: PFX, YTKS, ID card, BAIK, CKC
+  const login = useLogin<{ user: Person }>();    // challenge → sign → POST /api/auth/login
+  return (
+    <>
+      <button onClick={() => login.run(keys[0])}>Kalit bilan kirish</button>
+      <button onClick={() => login.run('mobile')}>E-IMZO ilovasi (ID-karta)</button>
+      {login.prompt?.type === 'qr' && <div dangerouslySetInnerHTML={{ __html: login.prompt.svg }} />}
+      {login.result && <p>Salom, {login.result.user.name}</p>}
+    </>
+  );
 }
+// <ImzoProvider options={{ mobile: '/frontend/mobile' }}><Login /></ImzoProvider>
 ```
 
 ```ts
-// Backend: verify with e-imzo-server
-import { createImzoServer } from '@imzokit/server';
+// Backend (Express, Fastify, Hono, NestJS, Next.js…): ready endpoint logic
+import { createImzoHandlers, createImzoServer } from '@imzokit/server';
 
-const eimzo = createImzoServer({ baseUrl: 'http://e-imzo-server:8080', host: 'example.uz' });
-const result = await eimzo.auth(pkcs7, { userIp });
-// result.kind: 'ok' | 'rejected' (bad signature) | 'infrastructure' (VPN down: retry, do not reject the user)
+const api = createImzoHandlers(createImzoServer({ baseUrl: 'http://e-imzo-server:8080', host: 'example.uz' }));
+app.post('/api/auth/login', express.text({ type: '*/*' }), async (req, res) => {
+  const { status, body } = await api.login(req.body, { userIp: req.ip }); // 200 · 400 · 401 · 503
+  res.status(status).json(body);
+});
+```
+
+## Examples
+
+[`examples/`](examples) holds 17 complete apps, and **every frontend works with every backend**:
+React, Vue, Angular, Svelte, Next.js, vanilla TS, Web Components (CDN), React Native / Expo, and
+Express, Fastify, Hono, NestJS, FastAPI, Django, PHP / Laravel, Go, Spring Boot, plus e-imzo-server
+deployment with Docker Compose, nginx, Caddy and systemd. CI runs one contract test against every
+backend and clicks through every frontend in Chrome.
+
+Try them without E-IMZO, a VPN or an API key:
+
+```sh
+pnpm install && pnpm build
+pnpm mock-server                                 # fake e-imzo-server (npx imzokit mock-server)
+pnpm --filter @examples/backend-express start
+pnpm --filter @examples/frontend-react dev       # open http://localhost:5173/?mock
 ```
 
 ## Why ImzoKit
 
 - **Matches E-IMZO 6.3.7 exactly.** Plugin methods and types are generated from E-IMZO's own `apidoc`
   (11 plugins, 43 methods); a new E-IMZO release becomes a reviewable diff.
+- **Hooks for every framework.** `useLogin`, `useKeys`, `useSign`, `useMobileSign` with the same names and
+  behaviour in React, Vue, Angular and Svelte; `createImzoHandlers` gives every Node backend the same endpoints.
 - **Every channel.** Desktop E-IMZO over `wss://127.0.0.1:64443`, the E-IMZO ID-CARD app (QR on desktop,
   `eimzo://` deeplink on phones), and a typed e-imzo-server client with multi-signature `joinAndVerify`.
 - **Secure by default.** Key ids live in memory only, `/backend/*` cannot be bundled into a browser build,
@@ -62,7 +90,7 @@ const result = await eimzo.auth(pkcs7, { userIp });
 | [`@imzokit/react-native`](packages/react-native) | React Native / Expo hook and config plugin |
 | [`@imzokit/testing`](packages/testing) | Fake E-IMZO and e-imzo-server for your tests |
 | [`@imzokit/compat`](packages/compat) | The imzo-agnost 1.x API |
-| [`imzokit`](packages/cli) | CLI: `doctor`, `apidoc`, `server`, `migrate` |
+| [`imzokit`](packages/cli) | CLI: `doctor`, `apidoc`, `server`, `mock-server`, `migrate` |
 | [`@imzokit/gost`](packages/gost) · [`protocol`](packages/protocol) · [`transport`](packages/transport) | Building blocks |
 
 ## Development
@@ -73,7 +101,9 @@ Requires Node.js 26 (see `.nvmrc`; 22+ works) and pnpm 12.
 pnpm install
 pnpm build && pnpm test      # all packages, via Turborepo
 pnpm lint && pnpm typecheck
-pnpm docs:dev                # docs site on http://localhost:4321/imzokit/
+pnpm docs:dev                # VitePress docs on http://localhost:5173/imzokit/
+pnpm examples:e2e            # contract test for every JS backend example
+pnpm examples:browser        # every frontend example in Chrome
 npx imzokit doctor           # check E-IMZO on this computer
 ```
 

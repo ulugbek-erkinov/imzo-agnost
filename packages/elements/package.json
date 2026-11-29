@@ -59,7 +59,7 @@
     "build": "tsdown",
     "typecheck": "tsc -p tsconfig.json",
     "test": "vitest run",
-    "check:package": "publint && attw --pack --profile esm-only"
+    "check:package": "publint && attw --pack --profile esm-only --exclude-entrypoints ./iife"
   },
   "dependencies": {
     "@imzokit/core": "workspace:^",

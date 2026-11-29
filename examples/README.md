@@ -71,9 +71,9 @@ the other languages implement it in one small file (`eimzo.py`, `EimzoServer.php
 ## Tests
 
 ```sh
-pnpm --filter @examples/e2e test --js        # contract test against every JS backend
-pnpm --filter @examples/e2e test fastapi go  # or pick any backends (needs uv, go, php, mvn)
-pnpm --filter @examples/e2e browser --all    # click through every frontend in Chrome
+pnpm examples:e2e                                 # contract test against every JS backend
+pnpm --filter @examples/e2e contract fastapi go   # or pick any backends (needs uv, go, php, mvn)
+pnpm examples:browser                             # click through every frontend in Chrome
 ```
 
 ## Copying an example into your project

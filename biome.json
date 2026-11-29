@@ -9,10 +9,13 @@
     "includes": [
       "**",
       "!**/dist",
-      "!**/.astro",
+      "!**/.vitepress/cache",
+      "!**/.vitepress/dist",
       "!**/generated/**",
       "!spec/**",
-      "!**/*.astro",
+      "!apps/docs/snippets/**",
+      "!**/.next",
+      "!**/.angular",
       "!**/*.mdx",
       "!**/*.md"
     ]

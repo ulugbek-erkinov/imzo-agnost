@@ -73,15 +73,19 @@ async function serve(root: string, backend: number): Promise<{ url: string; clos
       return;
     }
     const file = join(root, normalize(path).replace(/^(\.\.[/\\])+/, ''));
-    readFile(extname(file) ? file : join(root, 'index.html'))
+    void readFile(extname(file) ? file : join(root, 'index.html'))
       .catch(() => readFile(join(root, 'index.html')))
-      .then((data) => {
-        res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'text/html' }).end(data);
-      });
+      .then((data) =>
+        res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'text/html' }).end(data),
+      );
   });
   const port = await listen(server);
   return { url: `http://127.0.0.1:${port}`, close: () => server.close() };
 }
+
+const step = (label: string): void => {
+  process.stdout.write(`  · ${label}\n`);
+};
 
 /** A port that is free right now (the probe server is closed again). */
 const free = async (): Promise<number> => {
@@ -115,7 +119,7 @@ const waitHttp = async (url: string): Promise<void> => {
 };
 
 /** Demo key: login, then sign a document and have the backend verify it. */
-async function desktopSteps(page: Page, step: (label: string) => void): Promise<void> {
+async function desktopSteps(page: Page): Promise<void> {
   await page.getByText(/ulandi/).waitFor({ timeout: 15_000 });
   step('login with key');
   await page.getByRole('button', { name: 'Kalit bilan kirish' }).click();
@@ -187,10 +191,9 @@ async function main(names: string[]): Promise<number> {
       page.on('pageerror', (e) => errors.push(e.message));
       page.on('console', (m) => process.stdout.write(`  [browser] ${m.text()}\n`));
       page.setDefaultTimeout(15_000);
-      const step = (label: string) => process.stdout.write(`  · ${label}\n`);
       try {
         await page.goto(`${site.url}/?mock`);
-        if (!fe.mobileOnly) await desktopSteps(page, step);
+        if (!fe.mobileOnly) await desktopSteps(page);
         step('mobile login');
         await page.getByRole('button', { name: /ID-karta/ }).click();
         await page.locator('.qr svg').waitFor({ timeout: 15_000 });

@@ -1,29 +1,34 @@
 <script lang="ts">
-  import { describeStatus, type LoginReply, type VerifyReply, verifyDocument } from '@examples/shared/api';
-  import { MOCK } from '@examples/shared/imzo';
-  import { keyRefId, keyRefLabel } from '@imzokit/svelte';
-  import { imzo, keys, login, sign } from './imzo.ts';
+import {
+  describeStatus,
+  type LoginReply,
+  type VerifyReply,
+  verifyDocument,
+} from '@examples/shared/api';
+import { MOCK } from '@examples/shared/imzo';
+import { keyRefId, keyRefLabel } from '@imzokit/svelte';
+import { imzo, keys, login, sign } from './imzo.ts';
 
-  const { prompt } = login; // `$prompt`: QR code or deeplink for the E-IMZO app
+const { prompt } = login; // `$prompt`: QR code or deeplink for the E-IMZO app
 
-  let chosen = $state<string>();
-  const key = $derived($keys.find((k) => keyRefId(k) === chosen) ?? $keys[0]);
-  const desktop = $derived($imzo.channel === 'desktop');
+let chosen = $state<string>();
+const key = $derived($keys.find((k) => keyRefId(k) === chosen) ?? $keys[0]);
+const desktop = $derived($imzo.channel === 'desktop');
 
-  let text = $state('Shartnoma №1. Tomonlar quyidagilarga kelishdilar…');
-  let verified = $state<VerifyReply>();
-  let error = $state<string>();
+let text = $state('Shartnoma №1. Tomonlar quyidagilarga kelishdilar…');
+let verified = $state<VerifyReply>();
+let error = $state<string>();
 
-  async function signAndVerify() {
-    if (!key) return;
-    error = undefined;
-    try {
-      const { pkcs7 } = await sign.run(key, text);
-      verified = await verifyDocument(text, pkcs7); // the backend timestamps and verifies
-    } catch (e) {
-      error = e instanceof Error ? e.message : String(e);
-    }
+async function signAndVerify() {
+  if (!key) return;
+  error = undefined;
+  try {
+    const { pkcs7 } = await sign.run(key, text);
+    verified = await verifyDocument(text, pkcs7); // the backend timestamps and verifies
+  } catch (e) {
+    error = e instanceof Error ? e.message : String(e);
   }
+}
 </script>
 
 <h1>ImzoKit · Svelte</h1>

@@ -3,13 +3,14 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "astro dev",
-    "build": "node ../../scripts/docs-reference.ts && astro build",
-    "preview": "astro preview"
+    "dev": "vitepress dev",
+    "build": "node ../../scripts/docs-reference.ts && vitepress build",
+    "preview": "vitepress preview"
   },
-  "dependencies": {
-    "@astrojs/starlight": "^0.43.0",
-    "astro": "^7.4.0",
-    "sharp": "^0.35.0"
+  "devDependencies": {
+    "vitepress": "2.0.0-alpha.21",
+    "vitepress-plugin-group-icons": "^1.8.0",
+    "vitepress-plugin-llms": "^1.15.0",
+    "vue": "^3.5.0"
   }
 }

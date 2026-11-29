@@ -15,6 +15,25 @@
     "dev": {
       "cache": false,
       "persistent": true
+    },
+    "@imzokit/docs#build": {
+      "dependsOn": ["^build"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/examples/**",
+        "$TURBO_ROOT$/spec/**",
+        "$TURBO_ROOT$/packages/protocol/src/server.ts",
+        "!.vitepress/cache/**",
+        "!.vitepress/dist/**"
+      ],
+      "outputs": [".vitepress/dist/**"],
+      "env": [
+        "DOCS_SITE",
+        "DOCS_BASE",
+        "DOCS_REPO",
+        "GOOGLE_SITE_VERIFICATION",
+        "YANDEX_VERIFICATION"
+      ]
     }
   }
 }
