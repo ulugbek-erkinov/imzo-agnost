@@ -314,13 +314,13 @@ importers:
       '@imzokit/server':
         specifier: workspace:^
         version: link:../server
+      '@imzokit/testing':
+        specifier: workspace:^
+        version: link:../testing
       '@imzokit/transport':
         specifier: workspace:^
         version: link:../transport
     devDependencies:
-      '@imzokit/testing':
-        specifier: workspace:^
-        version: link:../testing
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.6

@@ -1,6 +1,7 @@
 export { crc32, crc32Hex } from './crc32.ts';
 export {
   type BytesLike,
+  equalBytes,
   fromBase64,
   fromHex,
   toBase64,

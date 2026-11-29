@@ -1,0 +1,16 @@
+{
+  "name": "@examples/e2e",
+  "private": true,
+  "type": "module",
+  "description": "Runs the same HTTP contract test against every backend example, with the mock e-imzo-server.",
+  "scripts": {
+    "test": "node run.ts"
+  },
+  "dependencies": {
+    "@imzokit/testing": "workspace:^",
+    "imzokit": "workspace:^"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:"
+  }
+}
