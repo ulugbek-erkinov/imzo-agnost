@@ -44,6 +44,10 @@ allowBuilds:
   lefthook: true
   sharp: true
   esbuild: true
+  # Angular CLI deps ship prebuilt binaries; their install scripts are not needed.
+  "@parcel/watcher": false
+  lmdb: false
+  msgpackr-extract: false
 permissions:
   tsdown:
     skills: false

@@ -12,14 +12,26 @@ import { readFile } from 'node:fs/promises';
 import { createServer, request } from 'node:http';
 import { extname, join, normalize } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright-core';
+import { chromium, type Page } from 'playwright-core';
 
-const FRONTENDS: Record<string, { dir: string; dist: string }> = {
+interface Frontend {
+  dir: string;
+  /** Static build output to serve (single-page apps). */
+  dist?: string;
+  /** Or a command that serves the built app itself (full-stack frameworks); gets PORT. */
+  server?: string[];
+  /** No demo key: only the mobile (QR) login is exercised. */
+  mobileOnly?: boolean;
+}
+
+const FRONTENDS: Record<string, Frontend> = {
   vanilla: { dir: 'frontend/vanilla', dist: 'dist' },
   react: { dir: 'frontend/react', dist: 'dist' },
   vue: { dir: 'frontend/vue', dist: 'dist' },
   svelte: { dir: 'frontend/svelte', dist: 'dist' },
   angular: { dir: 'frontend/angular', dist: 'dist/browser' },
+  'web-components': { dir: 'frontend/web-components', dist: 'dist', mobileOnly: true },
+  nextjs: { dir: 'frontend/nextjs', server: ['pnpm', 'exec', 'next', 'start', '-H', '127.0.0.1'] },
 };
 
 const examples = fileURLToPath(new URL('..', import.meta.url));
@@ -102,6 +114,36 @@ const waitHttp = async (url: string): Promise<void> => {
   throw new Error(`${url} did not start`);
 };
 
+/** Demo key: login, then sign a document and have the backend verify it. */
+async function desktopSteps(page: Page, step: (label: string) => void): Promise<void> {
+  await page.getByText(/ulandi/).waitFor({ timeout: 15_000 });
+  step('login with key');
+  await page.getByRole('button', { name: 'Kalit bilan kirish' }).click();
+  await page.getByText('Kirdingiz').first().waitFor({ timeout: 15_000 });
+  await page.getByText('IVANOV IVAN', { exact: true }).first().waitFor();
+  step('sign');
+  await page.getByRole('button', { name: 'Imzolash va tekshirish' }).click();
+  await page.getByText(/imzoladi/).waitFor({ timeout: 15_000 });
+}
+
+/** Start a full-stack app (it is its own backend) against the mock e-imzo-server. */
+async function startApp(
+  command: string[],
+  cwd: string,
+  mockPort: number,
+): Promise<{ url: string; close(): void }> {
+  const port = await free();
+  const [cmd, ...args] = command;
+  const child = start(cmd as string, args, cwd, {
+    PORT: String(port),
+    IMZO_SERVER_URL: `http://127.0.0.1:${mockPort}`,
+    NEXT_TELEMETRY_DISABLED: '1',
+  });
+  const url = `http://127.0.0.1:${port}`;
+  await waitHttp(`${url}/api/health`);
+  return { url, close: () => stop(child) };
+}
+
 async function main(names: string[]): Promise<number> {
   if (names.includes('--all')) names = Object.keys(FRONTENDS);
   const mockPort = await free();
@@ -137,7 +179,9 @@ async function main(names: string[]): Promise<number> {
         results.push([name, 'build failed']);
         continue;
       }
-      const site = await serve(join(cwd, fe.dist), backendPort);
+      const site = fe.server
+        ? await startApp(fe.server, cwd, mockPort)
+        : await serve(join(cwd, fe.dist ?? 'dist'), backendPort);
       const page = await browser.newPage();
       const errors: string[] = [];
       page.on('pageerror', (e) => errors.push(e.message));
@@ -146,18 +190,12 @@ async function main(names: string[]): Promise<number> {
       const step = (label: string) => process.stdout.write(`  · ${label}\n`);
       try {
         await page.goto(`${site.url}/?mock`);
-        await page.getByText(/ulandi/).waitFor({ timeout: 15_000 });
-        step('login with key');
-        await page.getByRole('button', { name: 'Kalit bilan kirish' }).click();
-        await page.getByText('Kirdingiz').first().waitFor({ timeout: 15_000 });
-        await page.getByText('IVANOV IVAN', { exact: true }).first().waitFor();
-        step('sign');
-        await page.getByRole('button', { name: 'Imzolash va tekshirish' }).click();
-        await page.getByText(/imzoladi/).waitFor({ timeout: 15_000 });
+        if (!fe.mobileOnly) await desktopSteps(page, step);
         step('mobile login');
         await page.getByRole('button', { name: /ID-karta/ }).click();
         await page.locator('.qr svg').waitFor({ timeout: 15_000 });
         await page.locator('.qr svg').waitFor({ state: 'detached', timeout: 30_000 });
+        await page.getByText('Kirdingiz').first().waitFor();
         await page.screenshot({
           path: join(examples, `e2e/screenshots/${name}.png`),
           fullPage: true,

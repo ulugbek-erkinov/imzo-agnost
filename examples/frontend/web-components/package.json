@@ -1,0 +1,16 @@
+{
+  "name": "@examples/frontend-web-components",
+  "private": true,
+  "type": "module",
+  "description": "E-IMZO with <imzo-*> custom elements from one CDN script tag: no framework, no build.",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build"
+  },
+  "devDependencies": {
+    "@examples/shared": "workspace:*",
+    "@imzokit/elements": "workspace:^",
+    "@types/node": "catalog:",
+    "vite": "^8.0.0"
+  }
+}

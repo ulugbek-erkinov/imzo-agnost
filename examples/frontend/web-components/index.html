@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="uz">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ImzoKit · Web Components</title>
+    <link rel="stylesheet" href="../shared/style.css" />
+    <!-- One script tag, no build step: registers <imzo-*> elements and window.ImzoKit. -->
+    <script src="https://cdn.jsdelivr.net/npm/@imzokit/elements@0/dist/imzokit.iife.js"></script>
+  </head>
+  <body>
+    <h1>ImzoKit · Web Components</h1>
+    <!-- Tells the user what to do: install E-IMZO, allow access, update... -->
+    <imzo-status lang="uz"></imzo-status>
+
+    <section>
+      <h2>1. Kirish</h2>
+      <imzo-key-picker id="keys" lang="uz"></imzo-key-picker>
+      <p class="row">
+        <button id="login-key" type="button">Kalit bilan kirish</button>
+        <button id="login-mobile" type="button" class="secondary">E-IMZO ilovasi (ID-karta)</button>
+      </p>
+      <imzo-mobile-qr id="qr" class="qr" lang="uz"></imzo-mobile-qr>
+      <div id="user"></div>
+    </section>
+
+    <section>
+      <h2>2. Hujjat imzolash</h2>
+      <textarea id="document">Shartnoma №1. Tomonlar quyidagilarga kelishdilar…</textarea>
+      <!-- Signs with the key chosen in #keys; emits imzo-signed / imzo-error. -->
+      <imzo-sign-button id="sign" for="keys" lang="uz"></imzo-sign-button>
+      <div id="signed"></div>
+    </section>
+
+    <p class="error" id="error" role="alert"></p>
+
+    <script type="module">
+      const { configureImzo, createLogin } = window.ImzoKit;
+
+      // Your backend proxies /frontend/* to e-imzo-server and serves /api/* (examples/backend).
+      const store = configureImzo({ mobile: '/frontend/mobile' });
+      const login = createLogin(store);
+
+      const $ = (id) => document.getElementById(id);
+
+      // The key button only makes sense once desktop E-IMZO is connected.
+      const sync = () => ($('login-key').hidden = store.getSnapshot().channel !== 'desktop');
+      store.subscribe(sync);
+      sync();
+      const fail = (error) => ($('error').textContent = error?.message ?? String(error));
+
+      function showUser({ user }) {
+        $('user').innerHTML = '';
+        const ok = Object.assign(document.createElement('p'), { className: 'ok', textContent: 'Kirdingiz ✓' });
+        const dl = document.createElement('dl');
+        for (const [term, value] of [['F.I.Sh.', user.name], ['JShShIR', user.pinfl ?? '—'], ['STIR', user.tin ?? '—']]) {
+          dl.append(Object.assign(document.createElement('dt'), { textContent: term }));
+          dl.append(Object.assign(document.createElement('dd'), { textContent: value }));
+        }
+        $('user').append(ok, dl);
+      }
+
+      // Desktop key: challenge → sign → POST /api/auth/login.
+      $('login-key').onclick = async () => {
+        const key = $('keys').value;
+        if (!key) return fail(new Error('Kalitni tanlang'));
+        try {
+          showUser(await login(key));
+        } catch (error) {
+          fail(error);
+        }
+      };
+
+      // E-IMZO app: <imzo-mobile-qr> shows the QR code / deeplink, then we tell the backend.
+      $('login-mobile').onclick = async () => {
+        const documentId = await $('qr').start();
+        if (!documentId) return;
+        const response = await fetch('/api/auth/mobile', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ documentId }),
+        });
+        const body = await response.json();
+        response.ok ? showUser(body) : fail(new Error(body.error?.message));
+      };
+
+      // Signing: keep the button's data in sync with the textarea, verify on imzo-signed.
+      const sign = $('sign');
+      sign.data = $('document').value;
+      $('document').oninput = (e) => (sign.data = e.target.value);
+      sign.addEventListener('imzo-error', (e) => fail(e.detail));
+      sign.addEventListener('imzo-signed', async (e) => {
+        const response = await fetch('/api/documents/verify', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ document: btoa(String.fromCharCode(...new TextEncoder().encode(sign.data))), pkcs7: e.detail.pkcs7 }),
+        });
+        const body = await response.json();
+        if (!response.ok) return fail(new Error(body.error?.message));
+        $('signed').innerHTML = body.signers
+          .map((s) => `<p class="ok">✓ ${s.name} imzoladi (${s.signingTime}), sertifikat ${s.serialNumber}</p>`)
+          .join('');
+      });
+    </script>
+  </body>
+</html>
