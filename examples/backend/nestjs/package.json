@@ -1,0 +1,25 @@
+{
+  "name": "@examples/backend-nestjs",
+  "private": true,
+  "type": "module",
+  "description": "E-IMZO login and document verification with NestJS 12 and @imzokit/server.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env dist/main.js",
+    "dev": "tsc -p tsconfig.json --watch & node --watch --env-file-if-exists=.env dist/main.js",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@imzokit/server": "workspace:^",
+    "@nestjs/common": "^12.0.0",
+    "@nestjs/core": "^12.0.0",
+    "@nestjs/platform-express": "^12.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.3",
+    "@types/node": "catalog:",
+    "typescript": "catalog:"
+  }
+}
