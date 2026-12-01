@@ -17,9 +17,7 @@ cp config/eimzo.php "$APP/config/"
 cp routes/eimzo.php "$APP/routes/"
 
 cd "$APP"
-# routes/web.php includes routes/eimzo.php
-grep -q "eimzo.php" routes/web.php || printf "\nrequire __DIR__.'/eimzo.php';\n" >> routes/web.php
-# bootstrap/providers.php registers the service provider
+# bootstrap/providers.php registers the service provider (it also loads routes/eimzo.php)
 grep -q EimzoServiceProvider bootstrap/providers.php ||
   php -r '$f="bootstrap/providers.php"; file_put_contents($f, str_replace("return [", "return [\n    App\\Providers\\EimzoServiceProvider::class,", file_get_contents($f)));'
 # composer.json autoloads the framework-neutral EimzoServer class

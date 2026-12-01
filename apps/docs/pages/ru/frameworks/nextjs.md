@@ -21,12 +21,6 @@ npm i @imzokit/react @imzokit/server
 
 <<< @/../../../examples/frontend/nextjs/lib/imzo.ts{ts} [lib/imzo.ts]
 
-## 2. Прокси /frontend
-
-```ts [app/frontend/[...path]/route.ts]
-export { frontendRoute as GET, frontendRoute as POST } from '@/lib/imzo';
-```
-
 ## 3. Эндпоинт входа
 
 <<< @/../../../examples/frontend/nextjs/app/api/auth/login/route.ts{ts} [app/api/auth/login/route.ts]
