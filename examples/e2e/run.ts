@@ -38,6 +38,13 @@ const BACKENDS: Record<string, Backend> = {
     js: true,
     boot: 90,
   },
+  nuxt: {
+    dir: 'frontend/nuxt',
+    build: ['pnpm', 'run', 'build'],
+    start: ['node', '.output/server/index.mjs'],
+    js: true,
+    boot: 60,
+  },
   fastapi: {
     dir: 'backend/fastapi',
     start: ['uv', 'run', '--with-requirements', 'requirements.txt', 'python', 'main.py'],
@@ -59,6 +66,20 @@ const BACKENDS: Record<string, Backend> = {
     boot: 120,
   },
   php: { dir: 'backend/php', start: ['php', '-S', '127.0.0.1:${PORT}', 'public/index.php'] },
+  laravel: {
+    dir: 'backend/php/laravel',
+    build: ['bash', 'install.sh'],
+    // Laravel's own router script; php -S keeps IMZO_* from the environment (artisan serve filters it).
+    start: [
+      'php',
+      '-S',
+      '127.0.0.1:${PORT}',
+      '-t',
+      '.app/public',
+      '.app/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php',
+    ],
+    boot: 60,
+  },
   go: { dir: 'backend/go', start: ['go', 'run', '.'], boot: 120 },
   'spring-boot': {
     dir: 'backend/spring-boot',

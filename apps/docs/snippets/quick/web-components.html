@@ -1,0 +1,12 @@
+<script src="https://cdn.jsdelivr.net/npm/@imzokit/elements@0/dist/imzokit.iife.js"></script>
+
+<imzo-status lang="uz"></imzo-status>
+<imzo-key-picker id="keys"></imzo-key-picker>
+<imzo-sign-button for="keys" data="Hujjat matni"></imzo-sign-button>
+<imzo-mobile-qr></imzo-mobile-qr>
+
+<script type="module">
+  ImzoKit.configureImzo({ mobile: '/frontend/mobile' });
+  document.querySelector('imzo-sign-button')
+    .addEventListener('imzo-signed', (e) => fetch('/api/documents/verify', { /* e.detail.pkcs7 */ }));
+</script>

@@ -9,6 +9,17 @@ description: "Run e-imzo-server with Docker Compose, nginx or Caddy and Redis: c
 e-imzo-server.jar, the VPN key and the truststores come from E-IMZO with your connection agreement; they are not public. Do not use unknown Docker images.
 :::
 
+## Try the whole stack now (Docker)
+
+No E-IMZO, jar or VPN key: a fake e-imzo-server, the Express backend and nginx with the production routing rules. Then open <http://localhost:8080/?mock>.
+
+```sh
+git clone https://github.com/ulugbek-erkinov/imzokit && cd imzokit
+docker compose -f examples/server/docker-compose/compose.demo.yaml up --build
+```
+
+<<< @/../../../examples/server/docker-compose/compose.demo.yaml [compose.demo.yaml]
+
 ## You need
 
 - Java 8 (e.g. Amazon Corretto 8); the server starts with `java -Dfile.encoding=UTF-8 -jar e-imzo-server.jar config.properties`.

@@ -12,8 +12,9 @@ const eimzo = createImzoServer({ baseUrl: IMZO_SERVER_URL, host: IMZO_HOST });
 const api = createImzoHandlers(eimzo);
 
 const app = express();
-// Behind nginx/Caddy, req.ip comes from X-Forwarded-For. Trust only your own proxy.
-app.set('trust proxy', 'loopback');
+// Behind nginx/Caddy, req.ip comes from X-Forwarded-For. Trust only your own proxy:
+// 'loopback' on one machine, 'uniquelocal' when the proxy is another container.
+app.set('trust proxy', process.env.TRUST_PROXY ?? 'loopback');
 
 const ctx = (req: Request): RequestContext => ({ userIp: req.ip ?? '' });
 

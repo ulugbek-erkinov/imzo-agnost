@@ -9,7 +9,7 @@ Svelte, Web Components, React Native and Node.js.
 [Документация (русский)](https://ulugbek-erkinov.github.io/imzokit/ru/)
 
 > ImzoKit is the new name of **imzo-agnost**. Existing apps keep working through
-> [`@imzokit/compat`](https://ulugbek-erkinov.github.io/imzokit/en/migrate/).
+> [`@imzokit/compat`](https://ulugbek-erkinov.github.io/imzokit/en/migrate).
 > ImzoKit is an independent, unofficial project; it wraps the official E-IMZO software and never redistributes it.
 
 ```sh
@@ -48,8 +48,8 @@ app.post('/api/auth/login', express.text({ type: '*/*' }), async (req, res) => {
 
 ## Examples
 
-[`examples/`](examples) holds 17 complete apps, and **every frontend works with every backend**:
-React, Vue, Angular, Svelte, Next.js, vanilla TS, Web Components (CDN), React Native / Expo, and
+[`examples/`](examples) holds 18 complete apps, and **every frontend works with every backend**:
+React, Vue, Angular, Svelte, Next.js, Nuxt, vanilla TS, Web Components (CDN), React Native / Expo, and
 Express, Fastify, Hono, NestJS, FastAPI, Django, PHP / Laravel, Go, Spring Boot, plus e-imzo-server
 deployment with Docker Compose, nginx, Caddy and systemd. CI runs one contract test against every
 backend and clicks through every frontend in Chrome.

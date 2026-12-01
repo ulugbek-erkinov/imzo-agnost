@@ -31,6 +31,7 @@ const FRONTENDS: Record<string, Frontend> = {
   svelte: { dir: 'frontend/svelte', dist: 'dist' },
   angular: { dir: 'frontend/angular', dist: 'dist/browser' },
   'web-components': { dir: 'frontend/web-components', dist: 'dist', mobileOnly: true },
+  nuxt: { dir: 'frontend/nuxt', server: ['node', '.output/server/index.mjs'] },
   nextjs: { dir: 'frontend/nextjs', server: ['pnpm', 'exec', 'next', 'start', '-H', '127.0.0.1'] },
 };
 

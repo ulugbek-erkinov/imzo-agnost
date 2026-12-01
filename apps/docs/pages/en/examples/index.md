@@ -1,6 +1,6 @@
 ---
 title: "Examples"
-description: "17 complete E-IMZO examples: React, Vue, Angular, Svelte, Next.js, Web Components, Expo and Express, Fastify, Hono, NestJS, FastAPI, Django, PHP/Laravel, Go, Spring Boot."
+description: "18 complete E-IMZO examples: React, Vue, Angular, Svelte, Next.js, Nuxt, Web Components, Expo and Express, Fastify, Hono, NestJS, FastAPI, Django, PHP/Laravel, Go, Spring Boot."
 ---
 
 # Examples
@@ -16,6 +16,7 @@ Every frontend works with every backend: they all follow one [API contract](/en/
 | [Angular](/en/frameworks/angular) | signals, zoneless | [`examples/frontend/angular`](https://github.com/ulugbek-erkinov/imzokit/tree/main/examples/frontend/angular) |
 | [Svelte](/en/frameworks/svelte) | stores | [`examples/frontend/svelte`](https://github.com/ulugbek-erkinov/imzokit/tree/main/examples/frontend/svelte) |
 | [Next.js](/en/frameworks/nextjs) | full stack | [`examples/frontend/nextjs`](https://github.com/ulugbek-erkinov/imzokit/tree/main/examples/frontend/nextjs) |
+| [Nuxt](/en/frameworks/nuxt) | full stack | [`examples/frontend/nuxt`](https://github.com/ulugbek-erkinov/imzokit/tree/main/examples/frontend/nuxt) |
 | [Vanilla TS](/en/frameworks/vanilla-js) | `@imzokit/core` | [`examples/frontend/vanilla`](https://github.com/ulugbek-erkinov/imzokit/tree/main/examples/frontend/vanilla) |
 | [Web Components](/en/frameworks/web-components) | CDN, no build | [`examples/frontend/web-components`](https://github.com/ulugbek-erkinov/imzokit/tree/main/examples/frontend/web-components) |
 | [React Native / Expo](/en/frameworks/react-native) | ID-CARD | [`examples/mobile/expo`](https://github.com/ulugbek-erkinov/imzokit/tree/main/examples/mobile/expo) |

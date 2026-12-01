@@ -1,0 +1,22 @@
+{
+  "name": "@examples/frontend-nuxt",
+  "private": true,
+  "type": "module",
+  "description": "Full-stack E-IMZO with Nuxt 4: Nitro routes from @imzokit/server, composables from @imzokit/vue.",
+  "scripts": {
+    "dev": "nuxt dev",
+    "build": "nuxt build",
+    "start": "node .output/server/index.mjs"
+  },
+  "dependencies": {
+    "@examples/shared": "workspace:*",
+    "@imzokit/server": "workspace:^",
+    "@imzokit/vue": "workspace:^",
+    "nuxt": "^4.7.0",
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:ts6"
+  }
+}

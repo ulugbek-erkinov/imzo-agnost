@@ -1,6 +1,6 @@
 ---
 title: "Misollar"
-description: "E-IMZO uchun 17 ta toʻliq misol: React, Vue, Angular, Svelte, Next.js, Web Components, Expo va Express, Fastify, Hono, NestJS, FastAPI, Django, PHP/Laravel, Go, Spring Boot."
+description: "E-IMZO uchun 18 ta toʻliq misol: React, Vue, Angular, Svelte, Next.js, Nuxt, Web Components, Expo va Express, Fastify, Hono, NestJS, FastAPI, Django, PHP/Laravel, Go, Spring Boot."
 ---
 
 # Misollar
@@ -16,6 +16,7 @@ Har bir frontend har bir backend bilan ishlaydi, chunki ularning barchasi bitta 
 | [Angular](/frameworks/angular) | signals, zoneless | [`examples/frontend/angular`](https://github.com/ulugbek-erkinov/imzokit/tree/main/examples/frontend/angular) |
 | [Svelte](/frameworks/svelte) | stores | [`examples/frontend/svelte`](https://github.com/ulugbek-erkinov/imzokit/tree/main/examples/frontend/svelte) |
 | [Next.js](/frameworks/nextjs) | full stack | [`examples/frontend/nextjs`](https://github.com/ulugbek-erkinov/imzokit/tree/main/examples/frontend/nextjs) |
+| [Nuxt](/frameworks/nuxt) | full stack | [`examples/frontend/nuxt`](https://github.com/ulugbek-erkinov/imzokit/tree/main/examples/frontend/nuxt) |
 | [Vanilla TS](/frameworks/vanilla-js) | `@imzokit/core` | [`examples/frontend/vanilla`](https://github.com/ulugbek-erkinov/imzokit/tree/main/examples/frontend/vanilla) |
 | [Web Components](/frameworks/web-components) | CDN, no build | [`examples/frontend/web-components`](https://github.com/ulugbek-erkinov/imzokit/tree/main/examples/frontend/web-components) |
 | [React Native / Expo](/frameworks/react-native) | ID-CARD | [`examples/mobile/expo`](https://github.com/ulugbek-erkinov/imzokit/tree/main/examples/mobile/expo) |

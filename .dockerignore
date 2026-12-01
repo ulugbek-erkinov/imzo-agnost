@@ -1,0 +1,12 @@
+**/node_modules
+**/dist
+**/.turbo
+**/.next
+**/.nuxt
+**/.output
+**/.angular
+**/.vitepress/cache
+**/.vitepress/dist
+examples/backend/php/laravel/.app
+examples/mobile
+.git

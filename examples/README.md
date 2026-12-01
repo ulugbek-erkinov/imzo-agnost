@@ -11,6 +11,7 @@ the same small HTTP contract, and CI checks each one against it.
 | [`frontend/svelte`](frontend/svelte) | Svelte 5 stores: `keysStore`, `loginStore`, `signStore` | browser test |
 | [`frontend/angular`](frontend/angular) | Angular 22 signals: `injectKeys`, `injectLogin`, `injectSign` | browser test |
 | [`frontend/nextjs`](frontend/nextjs) | Next.js App Router, frontend **and** backend in one app | browser + contract |
+| [`frontend/nuxt`](frontend/nuxt) | Nuxt 4: Nitro server routes **and** Vue composables in one app | browser + contract |
 | [`frontend/web-components`](frontend/web-components) | `<imzo-*>` elements from one CDN `<script>`, no build | browser test |
 | [`mobile/expo`](mobile/expo) | React Native / Expo app with the E-IMZO ID-CARD app | typecheck |
 | [`backend/express`](backend/express) | Express 5 + `@imzokit/server` | contract |
