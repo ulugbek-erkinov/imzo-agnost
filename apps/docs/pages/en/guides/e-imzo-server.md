@@ -11,7 +11,7 @@ e-imzo-server.jar, the VPN key and the truststores come from E-IMZO with your co
 
 ## Try the whole stack now (Docker)
 
-No E-IMZO, jar or VPN key: a fake e-imzo-server, the Express backend and nginx with the production routing rules. Then open <http://localhost:8080/?mock>.
+No E-IMZO, jar or VPN key: a fake e-imzo-server, the Express backend and nginx with the production routing rules. Then open `http://localhost:8080/?mock`.
 
 ```sh
 git clone https://github.com/ulugbek-erkinov/imzokit && cd imzokit

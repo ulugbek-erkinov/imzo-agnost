@@ -11,7 +11,7 @@ e-imzo-server.jar, VPN-ключ и truststore выдаются E-IMZO по до�
 
 ## Попробовать весь стек сейчас (Docker)
 
-Без E-IMZO, jar и VPN-ключа: фиктивный e-imzo-server, бэкенд Express и nginx с теми же правилами маршрутизации, что и в продакшене. Затем откройте <http://localhost:8080/?mock>.
+Без E-IMZO, jar и VPN-ключа: фиктивный e-imzo-server, бэкенд Express и nginx с теми же правилами маршрутизации, что и в продакшене. Затем откройте `http://localhost:8080/?mock`.
 
 ```sh
 git clone https://github.com/ulugbek-erkinov/imzokit && cd imzokit

@@ -11,7 +11,7 @@ e-imzo-server.jar, VPN kaliti va truststore fayllari E-IMZO bilan tuzilgan ulani
 
 ## Hammasini hoziroq sinab koʻrish (Docker)
 
-E-IMZO, jar va VPN kalitisiz: soxta e-imzo-server, Express backend va nginx (sanoatdagi bilan bir xil marshrut qoidalari). Keyin <http://localhost:8080/?mock> ni oching.
+E-IMZO, jar va VPN kalitisiz: soxta e-imzo-server, Express backend va nginx (sanoatdagi bilan bir xil marshrut qoidalari). Keyin `http://localhost:8080/?mock` ni oching.
 
 ```sh
 git clone https://github.com/ulugbek-erkinov/imzokit && cd imzokit

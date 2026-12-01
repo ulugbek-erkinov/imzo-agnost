@@ -69,14 +69,12 @@ const BACKENDS: Record<string, Backend> = {
   laravel: {
     dir: 'backend/php/laravel',
     build: ['bash', 'install.sh'],
-    // Laravel's own router script; php -S keeps IMZO_* from the environment (artisan serve filters it).
+    // Laravel's own router script, run from public/ as it expects. php -S keeps IMZO_* from the
+    // environment (artisan serve filters it).
     start: [
-      'php',
-      '-S',
-      '127.0.0.1:${PORT}',
-      '-t',
-      '.app/public',
-      '.app/vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php',
+      'bash',
+      '-c',
+      'cd .app/public && exec php -S 127.0.0.1:${PORT} ../vendor/laravel/framework/src/Illuminate/Foundation/resources/server.php',
     ],
     boot: 60,
   },
