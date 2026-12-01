@@ -1,6 +1,6 @@
 {
   "name": "@imzokit/svelte",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Svelte store for E-IMZO (works with Svelte 5 and SvelteKit): reactive state, keys, signing and mobile ID-card flow.",
   "keywords": [
     "e-imzo",

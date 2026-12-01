@@ -1,6 +1,6 @@
 {
   "name": "@imzokit/compat",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Drop-in replacement for the imzo-agnost 1.x API (CAPIWS, EIMZOClient, plugin objects) running on the ImzoKit engine.",
   "keywords": [
     "e-imzo",

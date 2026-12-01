@@ -1,6 +1,6 @@
 {
   "name": "@imzokit/gost",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "OzDSt 1106:2009 (GOST R 34.11-94) hash, CRC32, hex and Base64 helpers for E-IMZO mobile ID-card signing. Zero dependencies.",
   "keywords": [
     "e-imzo",

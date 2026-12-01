@@ -1,6 +1,6 @@
 {
   "name": "@imzokit/mobile",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "E-IMZO ID-CARD mobile signing for web and React Native: QR code on desktop, eimzo:// deeplink on phones, status polling, OzDSt 1106 hashing. Zero dependencies.",
   "keywords": [
     "e-imzo",

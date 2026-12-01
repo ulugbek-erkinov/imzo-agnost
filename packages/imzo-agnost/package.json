@@ -1,6 +1,6 @@
 {
   "name": "imzo-agnost",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "imzo-agnost is now ImzoKit. This version re-exports @imzokit/compat so existing E-IMZO code keeps working; migrate to @imzokit/core.",
   "keywords": [
     "e-imzo",

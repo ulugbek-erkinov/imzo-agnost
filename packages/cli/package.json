@@ -1,6 +1,6 @@
 {
   "name": "imzokit",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "ImzoKit CLI: check E-IMZO on this computer (doctor), snapshot its apidoc, check e-imzo-server health, migrate from imzo-agnost.",
   "keywords": [
     "e-imzo",

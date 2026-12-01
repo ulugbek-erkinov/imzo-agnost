@@ -1,6 +1,6 @@
 {
   "name": "@imzokit/vue",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Vue 3 plugin and composables for E-IMZO: useImzo with reactive state, keys, signing and mobile ID-card flow. Works with Nuxt.",
   "keywords": [
     "e-imzo",
