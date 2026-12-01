@@ -1,6 +1,6 @@
 {
   "name": "@imzokit/core",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "ImzoKit core: one createImzo() store that picks desktop E-IMZO or the mobile ID-card flow and exposes keys, signing and state to any UI framework.",
   "keywords": [
     "e-imzo",

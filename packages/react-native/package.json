@@ -1,6 +1,6 @@
 {
   "name": "@imzokit/react-native",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "React Native and Expo hook for E-IMZO ID-CARD signing: opens the eimzo:// deeplink, falls back to the Play Store, polls for the result.",
   "keywords": [
     "e-imzo",
