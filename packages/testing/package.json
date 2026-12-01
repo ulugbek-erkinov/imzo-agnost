@@ -1,6 +1,6 @@
 {
   "name": "@imzokit/testing",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Test doubles for ImzoKit: an in-memory E-IMZO (all 11 plugins of v6.3.7) and a fake e-imzo-server fetch. Use in Vitest, Jest or Playwright.",
   "keywords": [
     "e-imzo",

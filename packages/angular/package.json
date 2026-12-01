@@ -1,6 +1,6 @@
 {
   "name": "@imzokit/angular",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Angular providers and signals for E-IMZO: provideImzo() and injectImzo() with no decorators or zone.js required.",
   "keywords": [
     "e-imzo",

@@ -1,6 +1,6 @@
 {
   "name": "@imzokit/react",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "React 19 hooks for E-IMZO: ImzoProvider, useImzo, useKeys, useSign, useMobileSign. Desktop E-IMZO and mobile ID-card signing for React and Next.js.",
   "keywords": [
     "e-imzo",
