@@ -20,7 +20,7 @@ const readBody = async (req: IncomingMessage): Promise<string> => {
  */
 export async function startMockServer(
   port: number,
-  options: MockServerOptions & { log?: (line: string) => void } = {},
+  options: MockServerOptions & { log?: (line: string) => void; listen?: string } = {},
 ): Promise<MockServerHandle> {
   const mock = mockEimzoServer(options);
   const log = options.log ?? (() => {});
@@ -45,12 +45,13 @@ export async function startMockServer(
       res.writeHead(500).end(String(error));
     });
   });
-  await new Promise<void>((resolve) => server.listen(port, '127.0.0.1', resolve));
+  const listen = options.listen ?? '127.0.0.1';
+  await new Promise<void>((resolve) => server.listen(port, listen, resolve));
   const address = server.address();
   const actual = typeof address === 'object' && address ? address.port : port;
   return {
     server,
-    url: `http://127.0.0.1:${actual}`,
+    url: `http://${listen === '0.0.0.0' ? '127.0.0.1' : listen}:${actual}`,
     close: () => new Promise((resolve) => server.close(() => resolve())),
   };
 }

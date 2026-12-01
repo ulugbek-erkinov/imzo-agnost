@@ -36,8 +36,8 @@ features:
     details: "`?mock` demo mode and `imzokit mock-server`: develop and test with no key, no VPN, in any language."
     link: /en/guides/testing
   - icon: 🧩
-    title: 17 runnable examples
-    details: 7 frontends, an Expo app and 9 backends (Express, Fastify, Hono, NestJS, FastAPI, Django, PHP/Laravel, Go, Spring Boot), each checked in CI.
+    title: 18 runnable examples
+    details: 8 frontends (incl. Nuxt), an Expo app and 9 backends (Express, Fastify, Hono, NestJS, FastAPI, Django, PHP/Laravel, Go, Spring Boot), each checked in CI.
     link: /en/examples/
   - icon: 🛡️
     title: Secure by default
@@ -47,22 +47,28 @@ features:
     details: Dependency-free ESM packages, OzDSt 1106 hashing at 43 MiB/s, a built-in QR encoder. Web Components in one script (≈15 KB gzip).
 ---
 
-## In 30 seconds
+## In a few minutes
 
-::: code-group
+### 1. Install
 
-```sh [npm]
-npm i @imzokit/react     # or @imzokit/vue, @imzokit/angular, @imzokit/svelte, @imzokit/core
-npm i @imzokit/server    # backend (Node, Bun, Deno)
-```
+<!--@include: ../../snippets/home-install.md-->
 
-```sh [pnpm]
-pnpm add @imzokit/react
-pnpm add @imzokit/server
-```
+### 2. Frontend: login is one call
 
-:::
+The same API in four frameworks and plain JS. `run(key)` signs with desktop E-IMZO, `run('mobile')` with the ID card on a phone.
 
-<<< @/../../../examples/frontend/react/src/App.tsx#app{tsx} [App.tsx (React)]
+<!--@include: ../../snippets/home-frontend.md-->
 
-Full examples: [React](/en/frameworks/react) · [Vue](/en/frameworks/vue) · [Angular](/en/frameworks/angular) · [Svelte](/en/frameworks/svelte) · [Backend](/en/frameworks/node-express)
+### 3. Backend: ready endpoints
+
+The browser never talks to e-imzo-server; your backend verifies. Node has a package; other languages need one small file.
+
+<!--@include: ../../snippets/home-backend.md-->
+
+## How it works
+
+1. **The browser** gets a challenge from your backend (`/frontend/challenge`).
+2. **E-IMZO** (desktop or phone) signs it with the user's key (PKCS#7).
+3. **Your backend** sends it to e-imzo-server (`/backend/auth`) and gets the user: name, PINFL, TIN.
+
+See everything: [Examples](/en/examples/) · [Hooks and composables](/en/reference/composables) · [e-imzo-server](/en/guides/e-imzo-server)

@@ -13,7 +13,7 @@ const HELP = `imzokit <command>
   apidoc [--out dir]     Save E-IMZO's apidoc as spec/apidoc/v<version>.json
   server <url> --host d  Check e-imzo-server (/ping, /info, VPN key expiry)
   migrate [dir] [--write]  Move imports from imzo-agnost to @imzokit/compat and list 1.x calls
-  mock-server [--port n]   Fake e-imzo-server on 127.0.0.1:8080 for local development and tests
+  mock-server [--port n] [--listen addr]  Fake e-imzo-server (127.0.0.1:8080) for development and tests
 
 Options: --url ws://127.0.0.1:64646/service/cryptapi (E-IMZO socket), --help`;
 
@@ -92,6 +92,7 @@ async function main(argv: string[]): Promise<number> {
       out: { type: 'string', default: join('spec', 'apidoc') },
       host: { type: 'string' },
       port: { type: 'string', default: '8080' },
+      listen: { type: 'string', default: '127.0.0.1' },
       write: { type: 'boolean', default: false },
       help: { type: 'boolean', short: 'h', default: false },
     },
@@ -112,7 +113,10 @@ async function main(argv: string[]): Promise<number> {
       return 0;
     }
     case 'mock-server': {
-      const mock = await startMockServer(Number(values.port), { log: (line) => out(`  ${line}`) });
+      const mock = await startMockServer(Number(values.port), {
+        listen: values.listen,
+        log: (line) => out(`  ${line}`),
+      });
       ok(`mock e-imzo-server on ${mock.url} (Ctrl+C to stop). Every signature is accepted.`);
       return new Promise<number>(() => {});
     }

@@ -67,13 +67,13 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm exec turbo run build --filter './packages/*'
-      - name: Contract test against Express, Fastify, Hono, NestJS, Next.js
+      - name: Contract test against Express, Fastify, Hono, NestJS, Next.js, Nuxt
         run: pnpm examples:e2e
       - name: Click through every frontend in Chrome (demo mode)
         run: pnpm examples:browser
 
   examples-polyglot:
-    name: Examples (Python, PHP, Go, Java)
+    name: Examples (Python, PHP, Laravel, Go, Java)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -87,5 +87,35 @@ jobs:
       - run: pipx install uv
       - name: Use Java 21 (preinstalled on the runner)
         run: echo "JAVA_HOME=$JAVA_HOME_21_X64" >> "$GITHUB_ENV"
-      - name: Contract test against FastAPI, Django, PHP, Go, Spring Boot
-        run: pnpm --filter @examples/e2e contract fastapi django php go spring-boot
+      - name: Cache Maven and Go downloads (Maven Central rate-limits shared runners)
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
+        with:
+          path: |
+            ~/.m2/repository
+            ~/go/pkg/mod
+          key: polyglot-${{ hashFiles('examples/backend/spring-boot/pom.xml', 'examples/backend/go/go.mod') }}
+      - name: Contract test against FastAPI, Django, PHP, Laravel, Go, Spring Boot
+        run: pnpm --filter @examples/e2e contract fastapi django php laravel go spring-boot
+
+  examples-docker:
+    name: Examples (Docker demo stack)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec turbo run build --filter '@imzokit/testing...'
+      - name: Start mock e-imzo-server, Express and nginx
+        run: docker compose -f examples/server/docker-compose/compose.demo.yaml up -d --build --wait
+      - name: Contract test through nginx
+        run: BACKEND_URL=http://127.0.0.1:8080 node --test examples/e2e/contract.test.ts
+      - name: The frontend is served
+        run: curl -fsS http://127.0.0.1:8080/ | grep -q 'ImzoKit'
+      - if: failure()
+        run: docker compose -f examples/server/docker-compose/compose.demo.yaml logs
+      - if: always()
+        run: docker compose -f examples/server/docker-compose/compose.demo.yaml down

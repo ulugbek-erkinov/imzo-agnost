@@ -25,13 +25,15 @@ npm i @imzokit/react
 
 <<< @/../../../examples/frontend/react/src/App.tsx#app{tsx} [App.tsx]
 
-## 3. Login and signing: `useLogin`, `useSign`
+## 3. Login: `useLogin`
 
 <<< @/../../../examples/frontend/react/src/App.tsx#login{tsx} [App.tsx · LoginSection]
 
+## 4. Signing: `useSign`
+
 <<< @/../../../examples/frontend/react/src/App.tsx#sign{tsx} [App.tsx · SignSection]
 
-## 4. QR code and deeplink: `prompt`
+## 5. QR code and deeplink: `prompt`
 
 <<< @/../../../examples/frontend/react/src/MobilePrompt.tsx{tsx} [MobilePrompt.tsx]
 

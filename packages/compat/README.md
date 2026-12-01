@@ -1,17 +1,16 @@
 # @imzokit/compat
 
-Drop-in replacement for the imzo-agnost 1.x API (CAPIWS, EIMZOClient, plugin objects) running on the ImzoKit engine.
+Drop-in replacement for the imzo-agnost 1.x and EIMZOClient APIs, built on ImzoKit.
 
 ```sh
 npm i @imzokit/compat
 ```
 
-Part of [ImzoKit](https://github.com/ulugbek-erkinov/imzokit), the E-IMZO SDK for JavaScript and TypeScript
-(E-IMZO, ERI, ЭЦП, elektron raqamli imzo).
+## Links
 
-- Documentation: [Oʻzbekcha](https://ulugbek-erkinov.github.io/imzokit/migrate/) · [English](https://ulugbek-erkinov.github.io/imzokit/en/migrate/) · [Русский](https://ulugbek-erkinov.github.io/imzokit/ru/migrate/)
+- Documentation: [Oʻzbekcha](https://ulugbek-erkinov.github.io/imzokit/migrate) · [English](https://ulugbek-erkinov.github.io/imzokit/en/migrate) · [Русский](https://ulugbek-erkinov.github.io/imzokit/ru/migrate)
+- Examples for React, Vue, Angular, Svelte, Next.js, Nuxt, Express, FastAPI, Laravel, Go, Spring Boot: [examples](https://github.com/ulugbek-erkinov/imzokit/tree/main/examples)
 - Source: [packages/compat](https://github.com/ulugbek-erkinov/imzokit/tree/main/packages/compat)
 
-ImzoKit is an independent project and is not affiliated with the developer of E-IMZO.
-
-License: ISC
+Part of [ImzoKit](https://github.com/ulugbek-erkinov/imzokit), the E-IMZO SDK (E-IMZO, ERI, ЭЦП, elektron raqamli imzo).
+ImzoKit is an independent project and is not affiliated with the developer of E-IMZO. License: ISC.

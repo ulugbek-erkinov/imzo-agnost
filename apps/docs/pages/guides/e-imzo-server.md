@@ -9,6 +9,17 @@ description: "e-imzo-server ni Docker Compose, nginx yoki Caddy va Redis bilan i
 e-imzo-server.jar, VPN kaliti va truststore fayllari E-IMZO bilan tuzilgan ulanish shartnomasi asosida beriladi. Ular ommaviy emas, shuning uchun nomaʼlum Docker obrazlaridan foydalanmang.
 :::
 
+## Hammasini hoziroq sinab koʻrish (Docker)
+
+E-IMZO, jar va VPN kalitisiz: soxta e-imzo-server, Express backend va nginx (sanoatdagi bilan bir xil marshrut qoidalari). Keyin `http://localhost:8080/?mock` ni oching.
+
+```sh
+git clone https://github.com/ulugbek-erkinov/imzokit && cd imzokit
+docker compose -f examples/server/docker-compose/compose.demo.yaml up --build
+```
+
+<<< @/../../../examples/server/docker-compose/compose.demo.yaml [compose.demo.yaml]
+
 ## Kerak boʻladi
 
 - Java 8 (masalan, Amazon Corretto 8). Server `java -Dfile.encoding=UTF-8 -jar e-imzo-server.jar config.properties` bilan ishga tushadi.

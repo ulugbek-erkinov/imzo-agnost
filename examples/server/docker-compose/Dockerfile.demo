@@ -1,0 +1,17 @@
+# Demo images built from this repository (context: the repo root). See compose.demo.yaml.
+FROM node:24-alpine AS build
+RUN npm install -g pnpm@12.23.0
+WORKDIR /repo
+COPY . .
+RUN pnpm install --frozen-lockfile \
+      --filter "imzokit..." --filter "@examples/backend-express..." --filter "@examples/frontend-vanilla..." \
+ && pnpm exec turbo run build --filter "imzokit..." --filter "@examples/backend-express..." --filter "@examples/frontend-vanilla"
+
+# Express backend + mock e-imzo-server share this image (different commands in compose).
+FROM build AS node-demo
+ENV NODE_ENV=production
+
+# nginx serving the vanilla frontend, with the same /frontend allowlist as production.
+FROM nginx:1.29-alpine AS web
+COPY --from=build /repo/examples/frontend/vanilla/dist /usr/share/nginx/html
+COPY examples/server/docker-compose/nginx.demo.conf /etc/nginx/conf.d/default.conf

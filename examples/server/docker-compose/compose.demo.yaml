@@ -1,0 +1,48 @@
+# The whole stack on your machine without E-IMZO, the jar or a VPN key:
+#   docker compose -f examples/server/docker-compose/compose.demo.yaml up --build
+#   open http://localhost:8080/?mock
+# The fake e-imzo-server stands in for the real one (compose.yaml); everything else is the same.
+name: imzokit-demo
+
+services:
+  e-imzo-server: # fake: accepts every signature
+    build:
+      {
+        context: ../../..,
+        dockerfile: examples/server/docker-compose/Dockerfile.demo,
+        target: node-demo,
+      }
+    command:
+      ["node", "packages/cli/dist/cli.js", "mock-server", "--port", "8080", "--listen", "0.0.0.0"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8080/ping"]
+      interval: 2s
+      retries: 30
+
+  app: # examples/backend/express
+    build:
+      {
+        context: ../../..,
+        dockerfile: examples/server/docker-compose/Dockerfile.demo,
+        target: node-demo,
+      }
+    working_dir: /repo/examples/backend/express
+    command: ["node", "src/server.ts"]
+    environment:
+      IMZO_SERVER_URL: http://e-imzo-server:8080
+      IMZO_HOST: localhost
+      TRUST_PROXY: uniquelocal
+      PORT: "3000"
+    depends_on:
+      e-imzo-server: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/api/health"]
+      interval: 2s
+      retries: 30
+
+  nginx: # examples/frontend/vanilla + the /frontend allowlist
+    build:
+      { context: ../../.., dockerfile: examples/server/docker-compose/Dockerfile.demo, target: web }
+    ports: ["8080:80"]
+    depends_on:
+      app: { condition: service_healthy }

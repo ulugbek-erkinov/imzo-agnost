@@ -36,8 +36,8 @@ features:
     details: "Демо-режим `?mock` и `imzokit mock-server`: разработка и тесты без ключа и VPN, на любом языке."
     link: /en/guides/testing
   - icon: 🧩
-    title: 17 готовых примеров
-    details: 7 фронтендов, приложение Expo и 9 бэкендов (Express, Fastify, Hono, NestJS, FastAPI, Django, PHP/Laravel, Go, Spring Boot); каждый проверяется в CI.
+    title: 18 готовых примеров
+    details: 8 фронтендов (с Nuxt), приложение Expo и 9 бэкендов (Express, Fastify, Hono, NestJS, FastAPI, Django, PHP/Laravel, Go, Spring Boot); каждый проверяется в CI.
     link: /en/examples/
   - icon: 🛡️
     title: Безопасно по умолчанию
@@ -47,11 +47,28 @@ features:
     details: ESM-пакеты без зависимостей, хеш OzDSt 1106 — 43 МиБ/с, встроенный генератор QR. Web Components — один скрипт (≈15 КБ gzip).
 ---
 
-## За 30 секунд
+## За несколько минут
 
-```sh
-npm i @imzokit/react     # или @imzokit/vue, @imzokit/angular, @imzokit/svelte, @imzokit/core
-npm i @imzokit/server    # бэкенд (Node, Bun, Deno)
-```
+### 1. Установка
 
-<<< @/../../../examples/frontend/react/src/App.tsx#app{tsx} [App.tsx (React)]
+<!--@include: ../../snippets/home-install.md-->
+
+### 2. Фронтенд: вход одним вызовом
+
+Один и тот же API в четырёх фреймворках и чистом JS. `run(key)` — подпись через E-IMZO на компьютере, `run('mobile')` — ID-картой на телефоне.
+
+<!--@include: ../../snippets/home-frontend.md-->
+
+### 3. Бэкенд: готовые эндпоинты
+
+Браузер не обращается к e-imzo-server напрямую — подпись проверяет ваш бэкенд. Для Node есть пакет, для других языков достаточно одного небольшого файла.
+
+<!--@include: ../../snippets/home-backend.md-->
+
+## Как это работает
+
+1. **Браузер** получает challenge от бэкенда (`/frontend/challenge`).
+2. **E-IMZO** (на компьютере или телефоне) подписывает его ключом пользователя (PKCS#7).
+3. **Бэкенд** отправляет подпись в e-imzo-server (`/backend/auth`) и получает пользователя: ФИО, ПИНФЛ, ИНН.
+
+Всё остальное: [Примеры](/ru/examples/) · [Хуки и composables](/ru/reference/composables) · [e-imzo-server](/ru/guides/e-imzo-server)

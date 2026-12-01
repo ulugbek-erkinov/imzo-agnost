@@ -36,8 +36,8 @@ features:
     details: "`?mock` demo rejimi va `imzokit mock-server`: kalitsiz, VPN siz, istalgan tilda dasturlash va testlash."
     link: /guides/testing
   - icon: 🧩
-    title: 17 ta tayyor misol
-    details: 7 frontend, Expo ilova va 9 backend (Express, Fastify, Hono, NestJS, FastAPI, Django, PHP/Laravel, Go, Spring Boot). Har biri CI da tekshiriladi.
+    title: 18 ta tayyor misol
+    details: 8 frontend (Nuxt bilan), Expo ilova va 9 backend (Express, Fastify, Hono, NestJS, FastAPI, Django, PHP/Laravel, Go, Spring Boot). Har biri CI da tekshiriladi.
     link: /examples/
   - icon: 🛡️
     title: Xavfsiz sukut boʻyicha
@@ -47,22 +47,28 @@ features:
     details: Bogʻliqliksiz ESM paketlar, OzDSt 1106 xeshi 43 MiB/s, QR generator ichida. Web Components bitta skript (≈15 KB gzip).
 ---
 
-## 30 soniyada
+## Bir necha daqiqada
 
-::: code-group
+### 1. Oʻrnating
 
-```sh [npm]
-npm i @imzokit/react     # yoki @imzokit/vue, @imzokit/angular, @imzokit/svelte, @imzokit/core
-npm i @imzokit/server    # backend (Node, Bun, Deno)
-```
+<!--@include: ../snippets/home-install.md-->
 
-```sh [pnpm]
-pnpm add @imzokit/react
-pnpm add @imzokit/server
-```
+### 2. Frontend: kirish bitta chaqiruv
 
-:::
+Bir xil API toʻrtta freymvorkda va oddiy JS da ishlaydi. `run(key)` kompyuterdagi E-IMZO bilan, `run('mobile')` esa telefondagi ID-karta bilan kiradi.
 
-<<< @/../../../examples/frontend/react/src/App.tsx#app{tsx} [App.tsx (React)]
+<!--@include: ../snippets/home-frontend.md-->
 
-Toʻliq misol: [React](/frameworks/react) · [Vue](/frameworks/vue) · [Angular](/frameworks/angular) · [Svelte](/frameworks/svelte) · [Backend](/frameworks/node-express)
+### 3. Backend: tayyor endpoint
+
+Brauzer e-imzo-server ga toʻgʻridan-toʻgʻri murojaat qilmaydi. Imzoni backend tekshiradi. Node uchun tayyor paket bor, boshqa tillarda esa bitta kichik fayl yetadi.
+
+<!--@include: ../snippets/home-backend.md-->
+
+## Qanday ishlaydi
+
+1. **Brauzer** backend dan challenge oladi (`/frontend/challenge`).
+2. **E-IMZO** (kompyuterda yoki telefonda) challenge ni foydalanuvchi kaliti bilan imzolaydi (PKCS#7).
+3. **Backend** imzoni e-imzo-server ga yuboradi (`/backend/auth`) va foydalanuvchini oladi: F.I.Sh., JShShIR, STIR.
+
+Hammasini koʻrish: [Misollar](/examples/) · [Hooks va composables](/reference/composables) · [e-imzo-server](/guides/e-imzo-server)
