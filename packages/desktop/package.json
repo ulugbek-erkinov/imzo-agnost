@@ -1,6 +1,6 @@
 {
   "name": "@imzokit/desktop",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "E-IMZO desktop client for the browser and Electron: typed calls generated from apidoc, one key list for PFX, YTKS, ID card, BAIK, UZGUARD and CKC, signing with in-memory key handles.",
   "keywords": [
     "e-imzo",

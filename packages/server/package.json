@@ -1,6 +1,6 @@
 {
   "name": "@imzokit/server",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Typed e-imzo-server client for Node, Bun and Deno: challenge, auth, timestamp, PKCS#7 verify, multi-signature join, mobile ID-card endpoints, health checks, plus a proxy for /frontend routes. Zero dependencies.",
   "keywords": [
     "e-imzo",

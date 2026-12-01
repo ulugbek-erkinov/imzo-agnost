@@ -1,6 +1,6 @@
 {
   "name": "@imzokit/elements",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Framework-free Web Components for E-IMZO: <imzo-status>, <imzo-key-picker>, <imzo-sign-button>, <imzo-mobile-qr>. Works with plain HTML, PHP, Laravel and Django pages.",
   "keywords": [
     "e-imzo",

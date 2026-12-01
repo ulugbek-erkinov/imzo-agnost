@@ -1,6 +1,6 @@
 {
   "name": "@imzokit/transport",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "WebSocket transport for the local E-IMZO app (CAPIWS replacement): promises, timeouts, AbortSignal, Chrome Local Network Access handling. Zero dependencies.",
   "keywords": [
     "e-imzo",
